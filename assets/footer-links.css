@@ -23,3 +23,7 @@ body main .story-copy .connect-email:hover,body main .story-copy .connect-email:
 body .related-resources a:hover,body .related-resources a:focus-visible,
 body .qr-info a:hover,body .qr-info a:focus-visible,
 body main a[href^="mailto:"]:hover,body main a[href^="mailto:"]:focus-visible{color:#785816!important}
+body .site-header nav a:hover,body .site-header nav a:focus-visible,body .site-header nav button:hover,body .site-header nav button:focus-visible,body .site-header .icon-button:hover,body .site-header .icon-button:focus-visible,
+body main a.text-link:hover,body main a.text-link:focus-visible,body main a:not([class]):hover,body main a:not([class]):focus-visible{color:#785816!important}
+body a.studio-cta:hover,body a.studio-cta:focus-visible{color:#785816!important}
+body a.publication-cover:hover,body a.publication-cover:focus-visible{color:#fdfbf5!important}
