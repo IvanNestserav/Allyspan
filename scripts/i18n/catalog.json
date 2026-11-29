@@ -292,7 +292,7 @@
   "Unfinished entries remain in the open page; the form does not save them in browser storage. When sending is enabled, Cloudflare Turnstile checks requests and the service applies a short-term rate limit using the request IP.",
   "The submission code does not log form contents or include them in analytics. Website and email providers may process ordinary connection, usage and delivery information according to their service settings.",
   "Retention, withdrawal and deletion",
-  "Submission emails, attachments and editorial correspondence remain in the private editorial mailbox until deleted. This version has no automatic expiry process. Contact journal@allyspan.org with your submission reference to request withdrawal or deletion. Service providers may retain technical records according to their settings.",
+  "Submission emails, attachments and editorial correspondence remain in the private editorial mailbox. We aim to delete rejected or withdrawn submissions within 12 months, and other editorial correspondence within 3 years after publication or the last contact. A published article and its publication agreement are kept for as long as the article stays published. There is no automatic expiry process, so deletion is done by hand. Contact journal@allyspan.org with your submission reference to request withdrawal or deletion sooner. Service providers may retain technical records according to their settings.",
   "Do not include confidential participant records, signed consent forms, home addresses, student IDs or unnecessary personal information. Explain pseudonym or safety requests before publication.",
   "Return to the submission page",
   "Submit Your Work | The Allyspan Journal",
