@@ -154,6 +154,24 @@ for language in ['en','es','zh-Hans']:
        crumb['item']=ORIGIN+localized(language,urlsplit(crumb['item']).path)
     return '<script type="application/ld+json">'+json.dumps(data,ensure_ascii=False)+'</script>'
    out=re.sub(r'<script type="application/ld\+json">([\s\S]*?)</script>',localize_faq_schema,out,count=1)
+  if language!='en' and page not in ('resources/qr-studio/faq/index.html',ARTICLE):
+   def localize_page_schema(match):
+    # Page-specific JSON-LD must match this locale's canonical URL and language; shared Organization/WebSite identity is untouched.
+    data=json.loads(match[1]);moved={}
+    for item in data.get('@graph',[]):
+     if item.get('@type') in ('WebPage','AboutPage','CollectionPage'):
+      old=item.get('@id');item['url']=ORIGIN+localized(language,route(page));item['inLanguage']=language
+      if old:item['@id']=item['url']+'#webpage';moved[old]=item['@id']
+     if item.get('@type')=='BreadcrumbList':
+      for crumb in item['itemListElement']:
+       crumb['name']=dictionary.get(crumb['name'],crumb['name'])
+       crumb['item']=ORIGIN+localized(language,urlsplit(crumb['item']).path)
+    for item in data.get('@graph',[]):
+     for key in ('mainEntityOfPage','mainEntity','about','primaryImageOfPage'):
+      ref=item.get(key)
+      if isinstance(ref,dict) and ref.get('@id') in moved:ref['@id']=moved[ref['@id']]
+    return '<script type="application/ld+json">'+json.dumps(data,ensure_ascii=False)+'</script>'
+   out=re.sub(r'<script type="application/ld\+json">([\s\S]*?)</script>',localize_page_schema,out,count=1)
   if language!='en':
    if page=='resources/qr-studio/index.html':
     heading='Crea tu <em>código <span class="title-gold">QR</span></em>' if language=='es' else '创建你的 <em><span class="title-gold">二维码</span></em>'
