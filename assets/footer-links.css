@@ -51,3 +51,13 @@ body main:has(+.footer-shell){padding-bottom:0;min-height:0}
   main.qr-faq-main .qr-info details{padding-block:16px}
   main.qr-faq-main .qr-info .qr-instructions{padding-inline-start:24px;padding-inline-end:0}
 }
+
+/* Both QR pages: keep the brand on the viewport centerline, not the flex remainder. */
+@media(max-width:760px){
+  .page:has(#qrStage) > header,.page:has(main.qr-faq-main) > header{position:relative;justify-content:center;flex:none;margin:0 auto;height:104px}
+  .page:has(#qrStage) > header > .brand,.page:has(main.qr-faq-main) > header > .brand{margin:0 auto}
+  .page:has(#qrStage) > header > .language-launch,.page:has(main.qr-faq-main) > header > .language-launch{position:absolute;inset-inline-end:0;top:50%;transform:translateY(-50%);margin:0}
+  .page:has(#qrStage) > main{padding-top:20px;justify-content:flex-start;min-width:0}
+  .page:has(#qrStage) > main .intro{width:100%;min-width:0;overflow-wrap:anywhere}
+  .page:has(#qrStage) > main .intro .eyebrow{max-width:100%;justify-content:center}
+}
