@@ -197,7 +197,7 @@ for language in ['en','es','zh-Hans']:
     out=re.sub(r'<script type="application/ld\+json">([\s\S]*?)</script>',schema,out)
    if page in ['showcase/how-to-publish/index.html','showcase/submission-privacy/index.html']:
     note='<p class="language-context-note">'+dictionary['English is the original version. If wording differs, please consult the English text.']+' <a href="'+route(page)+'?lang=en" lang="en">English</a></p>'
-    out=out.replace('<footer',note+'<footer',1)
+    out=out.replace('</main>',note+'</main>',1)
   destination=ROOT/page if language=='en' else ROOT/language.lower()/page
   destination.parent.mkdir(parents=True,exist_ok=True);destination.write_text(out)
 
