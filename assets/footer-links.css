@@ -27,3 +27,5 @@ body .site-header nav a:hover,body .site-header nav a:focus-visible,body .site-h
 body main a.text-link:hover,body main a.text-link:focus-visible,body main a:not([class]):hover,body main a:not([class]):focus-visible{color:#785816!important}
 body a.studio-cta:hover,body a.studio-cta:focus-visible{color:#785816!important}
 body a.publication-cover:hover,body a.publication-cover:focus-visible{color:#fdfbf5!important}
+body a.qr-text-action:hover,body a.qr-text-action:focus-visible{color:#785816!important}
+body a.journal-back-link:hover,body a.journal-back-link:focus-visible{color:#785816!important}
