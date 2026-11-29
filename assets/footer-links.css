@@ -29,3 +29,8 @@ body a.studio-cta:hover,body a.studio-cta:focus-visible{color:#785816!important}
 body a.publication-cover:hover,body a.publication-cover:focus-visible{color:#fdfbf5!important}
 body a.qr-text-action:hover,body a.qr-text-action:focus-visible{color:#785816!important}
 body a.journal-back-link:hover,body a.journal-back-link:focus-visible{color:#785816!important}
+
+/* footer placed after main as a standalone contentinfo landmark: keep the spacing it had inside main */
+body>footer.allyspan-plain-footer{box-sizing:border-box;width:calc(100% - 44px);margin:0 auto 40px}
+@media(max-width:700px){body>footer.allyspan-plain-footer{margin-bottom:36px}}
+main:has(+footer.allyspan-plain-footer){padding-bottom:0}
