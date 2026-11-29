@@ -17,6 +17,8 @@ PAGES = ['index.html','about/allyspan-and-logo/index.html','about/our-mission/in
  'showcase/publications/index.html','showcase/how-to-publish/index.html',
  'showcase/submit-your-work/index.html','showcase/submission-privacy/index.html']
 ARTICLE = 'showcase/publications/psychedelics-in-new-york-city/index.html'
+PAGES.append(ARTICLE)
+ARTICLE_TEXT=json.loads((HERE/"nyc-article.json").read_text())
 def route(p): return '/' if p=='index.html' else '/'+p.removesuffix('index.html')
 ROUTES = [route(p) for p in PAGES]
 def localized(lang, path): return path if lang=='en' else '/'+lang.lower()+path
@@ -41,10 +43,18 @@ META={
  'showcase/submit-your-work/index.html':('Envía tu trabajo de forma privada a The Allyspan Journal. Revisa manuscrito, autoría y declaraciones antes de enviarlo.','向 The Allyspan Journal 私密投稿。发送前检查稿件、作者信息与声明。作品不会自动发表。'),
  'showcase/submission-privacy/index.html':('Cómo The Allyspan Journal procesa los manuscritos y los datos de autoría, y cómo solicitar retirada o eliminación.','了解 The Allyspan Journal 如何处理稿件与作者信息，以及如何申请撤稿或删除。')}
 
+META[ARTICLE]=tuple(ARTICLE_TEXT['An examination of psychedelic research, psychiatric disability, access and a community-centred model for New York City.'])
+def article_dict(lang):
+ i=0 if lang=='es' else 1
+ d={k:v[i] for k,v in ARTICLE_TEXT.items()}
+ title='Psychedelics in New York City'
+ d[title+' | The Allyspan Journal']=d[title]+' | The Allyspan Journal'
+ return d
+
 class Translator(HTMLParser):
  def __init__(self, source, language, page):
   super().__init__(convert_charrefs=True);self.source=source;self.language=language;self.page=page
-  self.dictionary=DICTS[language];self.stack=[];self.edits=[]
+  self.dictionary=DICTS[language] | (article_dict(language) if page==ARTICLE and language!="en" else {});self.stack=[];self.edits=[]
   self.lines=[0]+[m.end() for m in re.finditer('\n',source)]
  def source_offset(self):
   line,col=self.getpos();return self.lines[line-1]+col
@@ -148,9 +158,22 @@ for language in ['en','es','zh-Hans']:
     out=re.sub(r'<h1 id="page-title">[\s\S]*?</h1>','<h1 id="page-title">'+heading+'</h1>',out,count=1)
    if page=='showcase/submit-your-work/index.html':
     out=out.replace('<div id="journal-security-check">','<p class="language-context-note">'+dictionary['Review and receipt emails currently use English.']+'</p><div id="journal-security-check">',1)
-   # Keep the full research article in English; do not label an unreviewed translation as research.
-   articleURL='/showcase/publications/psychedelics-in-new-york-city/'
-   out=re.sub(r'(<a\b[^>]*href="'+re.escape(articleURL)+r'"[^>]*>)([\s\S]*?)(</a>)',lambda m:m[1]+m[2]+'<span class="article-language-badge">'+dictionary['English article']+'</span>'+m[3],out)
+   if page==ARTICLE:
+    title=article_dict(language)['Psychedelics in New York City'];eng=ORIGIN+route(page);url=ORIGIN+localized(language,route(page))
+    note=('Traducción del <a href="EN">original en inglés</a>, que es la versión de referencia.' if language=='es' else '本文译自<a href="EN">英文原文</a>，以英文原文为准。').replace('EN',eng+'?lang=en')
+    out=out.replace('<p class="article-summary">','<p class="article-translation-note">'+note+'</p><p class="article-summary">',1)
+    for en,es,zh in [('Thank you - your vote has been submitted from this browser.', 'Gracias. Tu voto ya se ha enviado desde este navegador.', '谢谢，已通过此浏览器提交投票。'), ('Sending your vote…', 'Enviando tu voto…', '正在提交投票……'), ('The submission limit has been reached. Please try again tomorrow.', 'Se ha alcanzado el límite de envíos. Inténtalo mañana.', '已达到提交次数上限，请明天再试。'), ('We could not send your vote. Please try again.', 'No se pudo enviar tu voto. Inténtalo de nuevo.', '未能提交投票，请重试。'), ('Thank you for sharing your perspective. Your response has been sent to Allyspan.', 'Gracias por compartir tu perspectiva. Tu respuesta se ha enviado a Allyspan.', '感谢分享你的看法。你的回答已发送给 Allyspan。'), ('We could not send your vote. Please check your connection and try again.', 'No se pudo enviar tu voto. Comprueba tu conexión e inténtalo de nuevo.', '未能提交投票，请检查网络连接后重试。')]:out=out.replace(en,es if language=="es" else zh)
+    def schema(m):
+     obj=json.loads(m[1])
+     for v in obj['@graph']:
+      if v['@type']=='WebPage':v.update(url=url,inLanguage=language,name=title+' | The Allyspan Journal',description=META[page][0 if language=='es' else 1]);v['@id']=url+'#webpage'
+      if v['@type']=='Article':v.update(headline=title,mainEntityOfPage=url,inLanguage=language,translationOfWork={'@type':'Article','url':eng,'inLanguage':'en'},articleSection=('Revisión narrativa y posición de política pública' if language=='es' else '叙述性综述与政策立场'))
+      if v['@type']=='BreadcrumbList':
+       for c in v['itemListElement']:
+        c['item']=ORIGIN+localized(language,urlsplit(c['item']).path)
+        if c['name']=='Psychedelics in New York City':c['name']=title
+     return '<script type="application/ld+json">'+json.dumps(obj,ensure_ascii=False)+'</script>'
+    out=re.sub(r'<script type="application/ld\+json">([\s\S]*?)</script>',schema,out)
    if page in ['showcase/how-to-publish/index.html','showcase/submission-privacy/index.html']:
     note='<p class="language-context-note">'+dictionary['English is the original version. If wording differs, please consult the English text.']+' <a href="'+route(page)+'?lang=en" lang="en">English</a></p>'
     out=out.replace('<footer',note+'<footer',1)
@@ -159,9 +182,6 @@ for language in ['en','es','zh-Hans']:
 
 # Keep the existing mirrored home entry consistent without adding a duplicate indexed locale URL.
 (ROOT/'home/index.html').write_text((ROOT/'index.html').read_text())
-article=prepare((ROOT/ARTICLE).read_text())
-assets='<link data-language-asset rel="stylesheet" href="/assets/i18n/language.css?v=3"><script data-language-asset src="/assets/i18n/en.js?v=3"></script><script data-language-asset src="/assets/i18n/language.js?v=3"></script>'
-article=article.replace('</head>',assets+'</head>');(ROOT/ARTICLE).write_text(article)
 old=(ROOT/'sitemap.xml').read_text()
 for language in ['en','es','zh-Hans']:
  for page in PAGES:

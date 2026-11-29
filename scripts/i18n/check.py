@@ -35,7 +35,7 @@ site=etree.fromstring((ROOT/'sitemap.xml').read_bytes());locs=site.xpath('//*[lo
 for lang in ['es','zh-hans']:
  for page in PAGES:assert 'https://www.allyspan.org/'+lang+route(page) in locs
 article=(ROOT/'showcase/publications/psychedelics-in-new-york-city/index.html').read_text();assert '<html lang="en"' in article
-assert not (ROOT/'es/showcase/publications/psychedelics-in-new-york-city/index.html').exists()
+assert (ROOT/'es/showcase/publications/psychedelics-in-new-york-city/index.html').exists()
 for lang in ['en','es','zh-hans']:
  text=(ROOT/'assets/i18n'/f'{lang}.js').read_text();payload=json.loads(text.removeprefix('window.ALLYSPAN_LOCALE=').strip().removesuffix(';'))
  assert payload['language']==('zh-Hans' if lang=='zh-hans' else lang)
@@ -46,4 +46,4 @@ files=[p for p in ROOT.rglob('*') if p.is_file() and ('es' in p.parts or 'zh-han
 before={str(p):hashlib.sha256(p.read_bytes()).hexdigest() for p in files}
 subprocess.run(['python',str(ROOT/'scripts/i18n/build.py')],check=True)
 assert before=={str(p):hashlib.sha256(p.read_bytes()).hexdigest() for p in files},'Generator is not idempotent'
-print('PASS: 22 localized pages, links, canonical/hreflang, sitemap, SVG, structured data, form contracts, JavaScript syntax and repeatable build.')
+print('PASS: localized pages, links, canonical/hreflang, sitemap, SVG, structured data, form contracts, JavaScript syntax and repeatable build.')
