@@ -16,3 +16,10 @@ main .emblem-figure figcaption{color:#5e7167}
 body:has(#qrStage) .hint,body:has(#qrStage) .label-line small,body:has(#qrStage) .step-label,body:has(#qrStage) .badge,body:has(#qrStage) .qr-empty,body:has(#qrStage) .intro p{color:#56695f}
 body:has(#qrStage) .preview-title,body:has(#qrStage) .result-url,body:has(#qrStage) .privacy{color:#56695f}
 main .qr-info p,main .qr-info li{color:#435a50}
+
+/* Hover/focus: the inline global rule forces #92772d!important (about 3.9:1). Darker gold on light backgrounds, same hue; outlines unchanged. */
+body footer.allyspan-plain-footer a:hover,body footer.allyspan-plain-footer a:focus-visible,
+body main .story-copy .connect-email:hover,body main .story-copy .connect-email:focus-visible,
+body .related-resources a:hover,body .related-resources a:focus-visible,
+body .qr-info a:hover,body .qr-info a:focus-visible,
+body main a[href^="mailto:"]:hover,body main a[href^="mailto:"]:focus-visible{color:#785816!important}
