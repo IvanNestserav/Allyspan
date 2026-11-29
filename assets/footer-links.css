@@ -38,3 +38,16 @@ main:has(+footer.allyspan-plain-footer){padding-bottom:0}
 /* footer shells (other pages): wrapper reuses main layout class so spacing is unchanged */
 body .footer-shell{padding-top:0;min-height:0}
 body main:has(+.footer-shell){padding-bottom:0;min-height:0}
+
+/* QR Studio FAQ: mobile-only gutters and centered introduction, shared by all locales. */
+@media(max-width:760px){
+  main.qr-faq-main{box-sizing:border-box;width:100%;max-width:880px;min-width:0;padding:20px 20px 40px;justify-content:flex-start}
+  main.qr-faq-main .intro{width:100%;min-width:0;text-align:center;margin:0 auto 24px;overflow-wrap:anywhere}
+  main.qr-faq-main .intro .eyebrow{max-width:100%;justify-content:center}
+  main.qr-faq-main .intro .eyebrow::before,main.qr-faq-main .intro .eyebrow::after{flex-shrink:0;width:16px}
+  main.qr-faq-main .qr-text-action{max-width:100%;white-space:normal;text-align:center}
+  main.qr-faq-main .qr-info{width:100%;min-width:0;text-align:start}
+  main.qr-faq-main .qr-info summary{padding-inline-start:4px;overflow-wrap:anywhere}
+  main.qr-faq-main .qr-info details{padding-block:16px}
+  main.qr-faq-main .qr-info .qr-instructions{padding-inline-start:24px;padding-inline-end:0}
+}
