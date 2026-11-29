@@ -17,7 +17,7 @@ PAGES = ['index.html','about/allyspan-and-logo/index.html','about/our-mission/in
  'showcase/publications/index.html','showcase/how-to-publish/index.html',
  'showcase/submit-your-work/index.html','showcase/submission-privacy/index.html']
 ARTICLE = 'showcase/publications/psychedelics-in-new-york-city/index.html'
-PAGES.append(ARTICLE)
+PAGES.extend([ARTICLE,'privacy/index.html'])
 ARTICLE_TEXT=json.loads((HERE/"nyc-article.json").read_text())
 def route(p): return '/' if p=='index.html' else '/'+p.removesuffix('index.html')
 ROUTES = [route(p) for p in PAGES]
@@ -43,6 +43,7 @@ META={
  'showcase/submit-your-work/index.html':('Envía tu trabajo de forma privada a The Allyspan Journal. Revisa manuscrito, autoría y declaraciones antes de enviarlo.','向 The Allyspan Journal 私密投稿。发送前检查稿件、作者信息与声明。作品不会自动发表。'),
  'showcase/submission-privacy/index.html':('Cómo The Allyspan Journal procesa los manuscritos y los datos de autoría, y cómo solicitar retirada o eliminación.','了解 The Allyspan Journal 如何处理稿件与作者信息，以及如何申请撤稿或删除。')}
 
+META['privacy/index.html']=('Cómo usa Allyspan las estadísticas web y cómo gestiona los envíos a la revista.', '了解 Allyspan 如何使用网站统计数据，以及如何处理期刊投稿。')
 META[ARTICLE]=tuple(ARTICLE_TEXT['An examination of psychedelic research, psychiatric disability, access and a community-centred model for New York City.'])
 def article_dict(lang):
  i=0 if lang=='es' else 1
@@ -134,6 +135,7 @@ for language in ['en','es','zh-Hans']:
   links+='<link data-site-language rel="alternate" hreflang="x-default" href="'+ORIGIN+route(page)+'">'
   assets='<link data-language-asset rel="stylesheet" href="/assets/i18n/language.css?v=3"><script data-language-asset src="/assets/i18n/'+language.lower()+'.js?v=3"></script><script data-language-asset src="/assets/i18n/language.js?v=3"></script>'
   if page in (ARTICLE,"showcase/publications/index.html"):assets=assets.replace("?v=3","?v=4")
+  assets=re.sub(r'(/assets/i18n/(?:en|es|zh-hans)\.js)\?v=\d+',r'\1?v=5',assets)
   out=out.replace('</head>',links+assets+'</head>')
   if page=='resources/qr-studio/faq/index.html':
    def localize_faq_schema(match):

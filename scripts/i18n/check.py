@@ -4,6 +4,7 @@ import json, re, hashlib, subprocess
 
 ROOT=Path(__file__).resolve().parents[2]
 PAGES=['index.html','about/allyspan-and-logo/index.html','about/our-mission/index.html','about/our-support/index.html','about/connect/index.html','resources/introduction-to-classroom-studio/index.html','resources/qr-studio/index.html','resources/qr-studio/faq/index.html','showcase/publications/index.html','showcase/how-to-publish/index.html','showcase/submit-your-work/index.html','showcase/submission-privacy/index.html']
+PAGES.extend(['privacy/index.html','showcase/publications/psychedelics-in-new-york-city/index.html'])
 def route(p):return '/' if p=='index.html' else '/'+p.removesuffix('index.html')
 for language in ['es','zh-hans']:
  for page in PAGES:
@@ -14,7 +15,7 @@ for language in ['es','zh-hans']:
   assert d.xpath('//*[@data-language-open]'),p
   assert d.xpath('//a[contains(@class,"skip-content")]/@href')==['#main-content'],p
   assert not d.xpath('//*[@id="languages-panel"]'),p
-  assert not d.xpath('//footer//a'),p
+  assert d.xpath('//footer//a/@href')==['/'+language+'/about/connect/','/'+language+'/privacy/'],p
   assert not d.xpath('//nav[contains(@class,"related-resources")]'),p
   # All localized internal destinations must exist; shared resources stay at their root paths.
   for href in d.xpath('//a/@href'):
