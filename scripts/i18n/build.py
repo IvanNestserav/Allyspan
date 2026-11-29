@@ -126,7 +126,6 @@ for page in PAGES:
 for language in ['en','es','zh-Hans']:
  dictionary=DICTS[language]
  payload={'language':language,'routes':ROUTES,'messages':dictionary,
-  'articleNotes':{k:DICTS[k]['This article is currently available in English. Translations will be added after review.'] for k in ['es','zh-Hans']},
   'search':[{'title':dictionary.get(x['title'],x['title']),'text':dictionary.get(x['text'],x['text']),'url':localized(language,x['url'])} for x in search]}
  (ROOT/'assets/i18n'/f'{language.lower()}.js').write_text('window.ALLYSPAN_LOCALE='+json.dumps(payload,ensure_ascii=False,separators=(',',':'))+';\n')
  for page in PAGES:
@@ -134,6 +133,7 @@ for language in ['en','es','zh-Hans']:
   links=''.join('<link data-site-language rel="alternate" hreflang="'+lang+'" href="'+ORIGIN+localized(lang,route(page))+'">' for lang in ['en','es','zh-Hans'])
   links+='<link data-site-language rel="alternate" hreflang="x-default" href="'+ORIGIN+route(page)+'">'
   assets='<link data-language-asset rel="stylesheet" href="/assets/i18n/language.css?v=3"><script data-language-asset src="/assets/i18n/'+language.lower()+'.js?v=3"></script><script data-language-asset src="/assets/i18n/language.js?v=3"></script>'
+  if page in (ARTICLE,"showcase/publications/index.html"):assets=assets.replace("?v=3","?v=4")
   out=out.replace('</head>',links+assets+'</head>')
   if page=='resources/qr-studio/faq/index.html':
    def localize_faq_schema(match):
