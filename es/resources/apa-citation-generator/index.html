@@ -52,9 +52,15 @@ body{background:var(--cream);color:#294d43}
 .apa-source-types label{display:inline-flex;align-items:center;min-height:44px;margin:0;padding:8px 16px;border:1px solid #83978a;border-radius:999px;font-size:14px;cursor:pointer}
 .apa-source-types input:checked+label{background:var(--forest);border-color:var(--forest);color:#fff}
 .apa-source-types input:focus-visible+label{outline:2px solid #92772d;outline-offset:3px}
-.apa-action{width:100%;min-height:44px;margin:10px 0 0;padding:11px 22px;border:1px solid var(--forest);border-radius:12px;background:#fff;color:var(--forest);font-family:inherit;font-size:14px;font-weight:600;line-height:1.4;cursor:pointer}
-.apa-action-primary{margin-top:22px;background:var(--forest);color:#fff;font-size:15px}
+.apa-action{position:relative;min-height:44px;margin:8px 0;padding:8px 15px;border:0;background:none;color:#785816;font:inherit;cursor:pointer}
+.apa-action::before,.apa-action::after{position:absolute;content:"";width:12px;height:9px;border:solid currentColor;pointer-events:none}
+.apa-action::before{top:2px;left:2px;border-width:1px 0 0 1px;border-radius:8px 0 0 0}
+.apa-action::after{bottom:2px;right:2px;border-width:0 1px 1px 0;border-radius:0 0 8px 0}
 .apa-action:disabled{opacity:.65;cursor:default}
+@media(hover:hover) and (prefers-reduced-motion:no-preference) and (forced-colors:none){
+.apa-action:hover:enabled{background:linear-gradient(110deg,#785816 42%,#a08036 50%,#785816 58%) 100% / 250% 100%;background-clip:text;-webkit-text-fill-color:transparent;animation:apa-shimmer 1.4s ease-out}
+}
+@keyframes apa-shimmer{to{background-position:-100%}}
 .apa-main .error{color:#8b302b}
 .apa-reference-link{color:#785816;font-weight:600;text-decoration:none}
 footer.allyspan-plain-footer{width:calc(100% - 40px);max-width:1060px;margin:0 auto 28px;font-size:13px}
@@ -119,7 +125,7 @@ footer.allyspan-plain-footer>span:last-child{text-align:end}
         <div id="doi-fields"><label for="doiOut">DOI</label><input id="doiOut" inputmode="url" placeholder="10.xxxx/xxxxx"></div>
         <label for="url">URL pública (si corresponde)</label><input id="url" type="url">
         <p class="hint">Para artículos y libros, usa el DOI cuando esté disponible. Omite las URL de bases de datos en artículos y libros comunes.</p>
-        <button class="apa-action apa-action-primary" id="generate" type="submit">Generar cita</button>
+        <button class="apa-action" id="generate" type="submit">Generar cita</button>
         <p id="citation-error" class="error" role="alert"></p>
       </form>
     </section>
