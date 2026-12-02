@@ -144,7 +144,7 @@ footer.allyspan-plain-footer>span:last-child{text-align:end}
     </section>
   </div>
 </main>
-<footer class="allyspan-plain-footer"><span>Allyspan</span><nav class="footer-links" aria-label="Footer links"><a href="/about/connect/">Contact</a><a href="/privacy/">Privacy</a></nav><span>Support that stays beside you</span></footer><script>(()=>{
+<footer class="allyspan-plain-footer"><span>Allyspan</span><span>Support that stays beside you</span></footer><script>(()=>{
 const header=document.querySelector('.site-header'),buttons=[...header.querySelectorAll('[data-panel]')];
 function close(){header.style.setProperty('--panel-height','0px');buttons.forEach(b=>{b.setAttribute('aria-expanded','false');document.getElementById(b.dataset.panel).hidden=true})}
 function open(b){if(b.getAttribute('aria-expanded')==='true')return;close();b.setAttribute('aria-expanded','true');document.getElementById(b.dataset.panel).hidden=false;measure()}

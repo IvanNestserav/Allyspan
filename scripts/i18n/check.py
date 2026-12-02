@@ -15,7 +15,7 @@ for language in ['es','zh-hans']:
   assert d.xpath('//*[@data-language-open]'),p
   assert d.xpath('//a[contains(@class,"skip-content")]/@href')==['#main-content'],p
   assert not d.xpath('//*[@id="languages-panel"]'),p
-  assert d.xpath('//footer//a/@href')==['/'+language+'/about/connect/','/'+language+'/privacy/'],p
+  assert d.xpath('//footer//a/@href')==(['/'+language+'/privacy/'] if page=='index.html' else []),p
   assert not d.xpath('//nav[contains(@class,"related-resources")]'),p
   # All localized internal destinations must exist; shared resources stay at their root paths.
   for href in d.xpath('//a/@href'):

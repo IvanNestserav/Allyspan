@@ -5,8 +5,9 @@
 .site-header nav a[data-menu-only]{display:inline-flex;align-items:center;padding:11px 13px;border-radius:999px;white-space:nowrap;font:inherit;color:inherit;text-decoration:none}
 .site-header nav a[data-menu-only]:hover{background:rgba(41,77,67,.08)}
 @media(max-width:1050px){.site-header nav a[data-menu-only]{padding:10px;font-size:14px}}
-footer.allyspan-plain-footer{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center}
-@media(max-width:40rem){footer.allyspan-plain-footer{grid-template-columns:auto minmax(0,1fr)}footer.allyspan-plain-footer>.footer-links{grid-column:1/-1;grid-row:2}}
+footer.allyspan-plain-footer{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center}
+footer.allyspan-plain-footer:has(>.footer-links){grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}
+@media(max-width:40rem){footer.allyspan-plain-footer:has(>.footer-links){grid-template-columns:auto minmax(0,1fr)}footer.allyspan-plain-footer>.footer-links{grid-column:1/-1;grid-row:2}}
 
 /* Contrast: small text measured below 4.5:1 on the ivory background (scoped overrides; brand wordmark and large text unchanged) */
 footer.allyspan-plain-footer,footer.allyspan-plain-footer span,footer.allyspan-plain-footer a{color:#5e7167}

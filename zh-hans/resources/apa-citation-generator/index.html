@@ -144,7 +144,7 @@ footer.allyspan-plain-footer>span:last-child{text-align:end}
     </section>
   </div>
 </main>
-<footer class="allyspan-plain-footer"><span>Allyspan</span><nav class="footer-links" aria-label="页脚链接"><a href="/zh-hans/about/connect/">联系</a><a href="/zh-hans/privacy/">隐私</a></nav><span>始终相伴的支持</span></footer><script>(()=>{
+<footer class="allyspan-plain-footer"><span>Allyspan</span><span>始终相伴的支持</span></footer><script>(()=>{
 const header=document.querySelector('.site-header'),buttons=[...header.querySelectorAll('[data-panel]')];
 function close(){header.style.setProperty('--panel-height','0px');buttons.forEach(b=>{b.setAttribute('aria-expanded','false');document.getElementById(b.dataset.panel).hidden=true})}
 function open(b){if(b.getAttribute('aria-expanded')==='true')return;close();b.setAttribute('aria-expanded','true');document.getElementById(b.dataset.panel).hidden=false;measure()}
