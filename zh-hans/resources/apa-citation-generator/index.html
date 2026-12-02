@@ -9,7 +9,7 @@
 <style>
 :root{--forest:#12382f;--gold:#d5ad59;--cream:#fdfbf5;--ink:#18352f;--muted:#6a7d76;--line:#e7e7dd}
 *{box-sizing:border-box}body{margin:0;min-height:100vh;color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--cream)}
-main{width:calc(100% - 40px);max-width:1060px;margin:0 auto;padding:36px 0 48px}
+.apa-main{width:calc(100% - 40px);max-width:1060px;margin:0 auto;padding:36px 0 0}
 .intro{text-align:center;margin:0 auto 24px;max-width:680px}
 .intro h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(36px,5vw,54px);line-height:1.05;font-weight:500;color:var(--forest);margin:12px 0}
 .intro p{color:#6b7d75;font-size:16px;line-height:1.65;margin:0}
@@ -70,8 +70,7 @@ body{background:var(--cream) url('/assets/ivory-background.webp') center top / 1
 @keyframes apa-shimmer{to{background-position:-100%}}
 .apa-main .error{color:#8b302b}
 .apa-reference-link{color:#785816;font-weight:600;text-decoration:none}
-footer.allyspan-plain-footer{width:calc(100% - 40px);max-width:1060px;margin:0 auto 28px;font-size:13px}
-footer.allyspan-plain-footer>span:last-child{text-align:end}
+.apa-main + footer.allyspan-plain-footer{width:calc(100% - 40px);max-width:1060px;margin:32px auto 28px;padding:16px 0 0;gap:12px;font-size:13px}
 @media(max-width:480px){.apa-main .panel{padding:18px}.apa-main .intro h1{font-size:32px}}
 </style><link rel="stylesheet" href="/assets/footer-links.css"><link rel="icon" href="/assets/emblem.png">
 <link rel="canonical" href="https://www.allyspan.org/zh-hans/resources/apa-citation-generator/">
