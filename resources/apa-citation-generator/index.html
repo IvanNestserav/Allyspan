@@ -38,22 +38,23 @@ main{width:calc(100% - 40px);max-width:1060px;margin:0 auto;padding:36px 0 48px}
 
 
 .skip-content{position:fixed;left:16px;top:12px;z-index:9999;padding:12px 18px;background:#294d43;color:#fff!important;transform:translateY(-200%);font:400 16px/1.4 Arial,sans-serif}.skip-content:focus{transform:none;outline:2px solid #92772d;outline-offset:3px}
-body{background:#fdfbf5 url('/assets/ivory-background.webp') center top / 1672px 941px repeat;color:#294d43}
+body{background:var(--cream);color:#294d43}
 [hidden]{display:none!important}
-.apa-main input,.apa-main select,.apa-main textarea{width:100%;min-width:0;min-height:44px;background:#fffdf8;border:1px solid #83978a;border-radius:8px;padding:8px 12px;color:#294d43;font:inherit}
+.apa-main input,.apa-main select,.apa-main textarea{width:100%;min-width:0;min-height:44px;background:#fff;border:1px solid #a5afa6;border-radius:10px;padding:8px 12px;color:#294d43;font:inherit}
 .apa-main :focus-visible,.site-header :focus-visible{outline:2px solid #92772d;outline-offset:3px}
-.apa-main .panel{min-width:0;background:#fffdf8}
+.apa-main .panel{min-width:0}
+.apa-main #empty-reference{font:17px/1.6 Georgia,serif;min-height:3em}
 .apa-main :is(.ref,.intext){overflow-wrap:anywhere}
 .apa-main :is(.hint,.note,.intro p){color:#52695f}
-.apa-action{position:relative;min-height:44px;margin:8px 0;padding:8px 15px;border:0;background:none;color:#785816;font:inherit;cursor:pointer}
-.apa-action::before,.apa-action::after{position:absolute;content:"";width:12px;height:9px;border:solid currentColor;pointer-events:none}
-.apa-action::before{top:2px;left:2px;border-width:1px 0 0 1px;border-radius:8px 0 0 0}
-.apa-action::after{bottom:2px;right:2px;border-width:0 1px 1px 0;border-radius:0 0 8px 0}
+.apa-source-types{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px;padding:0;border:0;min-width:0}
+.apa-source-types legend{margin-bottom:8px;font-size:13px;font-weight:600}
+.apa-source-types input{position:absolute;clip-path:inset(50%);width:1px;min-height:0;height:1px;padding:0}
+.apa-source-types label{display:inline-flex;align-items:center;min-height:44px;margin:0;padding:8px 16px;border:1px solid #83978a;border-radius:999px;font-size:14px;cursor:pointer}
+.apa-source-types input:checked+label{background:var(--forest);border-color:var(--forest);color:#fff}
+.apa-source-types input:focus-visible+label{outline:2px solid #92772d;outline-offset:3px}
+.apa-action{width:100%;min-height:44px;margin:10px 0 0;padding:11px 22px;border:1px solid var(--forest);border-radius:12px;background:#fff;color:var(--forest);font-family:inherit;font-size:14px;font-weight:600;line-height:1.4;cursor:pointer}
+.apa-action-primary{margin-top:22px;background:var(--forest);color:#fff;font-size:15px}
 .apa-action:disabled{opacity:.65;cursor:default}
-@media(hover:hover) and (prefers-reduced-motion:no-preference) and (forced-colors:none){
-.apa-action:hover:enabled{background:linear-gradient(110deg,#785816 42%,#a08036 50%,#785816 58%) 100% / 250% 100%;background-clip:text;-webkit-text-fill-color:transparent;animation:apa-shimmer 1.4s ease-out}
-}
-@keyframes apa-shimmer{to{background-position:-100%}}
 .apa-main .error{color:#8b302b}
 .apa-reference-link{color:#785816;font-weight:600;text-decoration:none}
 footer.allyspan-plain-footer{width:calc(100% - 40px);max-width:1060px;margin:0 auto 28px;font-size:13px}
@@ -75,27 +76,31 @@ footer.allyspan-plain-footer>span:last-child{text-align:end}
   </div>
   <div class="workspace">
     <section class="panel" aria-label="Citation details">
+      <fieldset class="apa-source-types">
+        <legend>Source type</legend>
+        <input form="citation-form" type="radio" name="source-type" id="type-journal" value="journal" checked><label for="type-journal">Journal article</label>
+        <input form="citation-form" type="radio" name="source-type" id="type-book" value="book"><label for="type-book">Book</label>
+        <input form="citation-form" type="radio" name="source-type" id="type-webpage" value="webpage"><label for="type-webpage">Webpage</label>
+      </fieldset>
       <label for="doi">DOI lookup (optional)</label>
       <input id="doi" inputmode="url" placeholder="10.1037/0000165-000" aria-describedby="doi-privacy lookup-status">
       <p class="hint" id="doi-privacy">Manual citation details stay in your browser. When you request a DOI lookup, Crossref receives the DOI and your connection information, including your IP address.</p>
       <button class="apa-action" id="lookup" type="button">Fill from DOI</button>
       <p id="lookup-status" role="status"></p>
       <form id="citation-form" novalidate>
-        <label for="type">Source type</label>
-        <select id="type"><option value="journal">Journal article</option><option value="book">Book</option><option value="webpage">Webpage</option></select>
         <label for="authors">Authors</label>
-        <textarea id="authors" rows="3" aria-describedby="author-help"></textarea>
+        <textarea id="authors" rows="2" placeholder="Last name, Given names" aria-describedby="author-help"></textarea>
         <p class="hint" id="author-help">Enter one author per line. Use Last name, Given names for people and the full name for organizations. Leave blank when no author is credited.</p>
         <label for="year">Year</label><input id="year" inputmode="numeric" maxlength="4" placeholder="2026">
         <div id="date-fields" hidden>
           <label for="date">Month and day (if known)</label><input id="date" placeholder="MM-DD" aria-describedby="date-help">
           <p id="date-help" class="hint">Use MM-DD, or just MM if the day is unknown.</p>
         </div>
-        <label for="title">Title</label><input id="title">
+        <label for="title">Title</label><input id="title" placeholder="Article, book or page title">
         <p class="hint">Enter titles in APA sentence case and preserve proper nouns and acronyms. Keep the journal’s published capitalization.</p>
         <label for="description">Description if there is no title</label><input id="description">
         <div id="journal-fields">
-          <label for="journal">Journal name</label><input id="journal">
+          <label for="journal">Journal name</label><input id="journal" placeholder="The Allyspan Journal">
           <div class="row3">
             <div><label for="volume">Volume</label><input id="volume"></div>
             <div><label for="issue">Issue</label><input id="issue"></div>
@@ -111,10 +116,10 @@ footer.allyspan-plain-footer>span:last-child{text-align:end}
           <label for="site">Site name</label><input id="site">
           <label for="retrieved">Retrieval date (for unarchived content that changes)</label><input id="retrieved" type="date">
         </div>
-        <div id="doi-fields"><label for="doiOut">DOI</label><input id="doiOut" inputmode="url"></div>
+        <div id="doi-fields"><label for="doiOut">DOI</label><input id="doiOut" inputmode="url" placeholder="10.xxxx/xxxxx"></div>
         <label for="url">Public URL (when applicable)</label><input id="url" type="url">
         <p class="hint">For articles and books, use the DOI when available. Omit database URLs for ordinary articles and books.</p>
-        <button class="apa-action" id="generate" type="submit">Generate citation</button>
+        <button class="apa-action apa-action-primary" id="generate" type="submit">Generate citation</button>
         <p id="citation-error" class="error" role="alert"></p>
       </form>
     </section>
@@ -142,6 +147,6 @@ header.querySelectorAll('[data-menu-only],.site-wordmark').forEach(el=>{el.addEv
 buttons.forEach(b=>{b.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){if(b.dataset.panel==='search-panel'){open(b);header.querySelector('input').focus({preventScroll:true})}else open(b)}});b.addEventListener('click',e=>{if(e.pointerType==='mouse')open(b);else b.getAttribute('aria-expanded')==='true'?close():open(b);if(b.dataset.panel==='search-panel')header.querySelector('input').focus()});b.addEventListener('keydown',e=>{if(e.key==='ArrowDown'){e.preventDefault();open(b);document.getElementById(b.dataset.panel).querySelector('a,input,button')?.focus()}})});
 let leaveTimer;header.addEventListener('pointerenter',()=>clearTimeout(leaveTimer));header.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'){clearTimeout(leaveTimer);leaveTimer=setTimeout(()=>{const search=document.getElementById('search-panel');if(search.contains(document.activeElement))document.activeElement.blur();close()},150)}});document.addEventListener('pointerdown',e=>{if(!header.contains(e.target))close()});header.addEventListener('keydown',e=>{if(e.key==='Escape'){const active=buttons.find(b=>b.getAttribute('aria-expanded')==='true');close();active?.focus()}});
 header.querySelector('form').addEventListener('submit',e=>e.preventDefault());
-})();</script><script defer src="/assets/apa-citation.js"></script>
+})();</script><script defer src="/assets/apa-citation.js?v=2"></script>
 </body>
 </html>

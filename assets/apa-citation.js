@@ -3,6 +3,7 @@
 
   const field = id => document.getElementById(id);
   const value = id => field(id).value.trim();
+  const sourceType = () => document.querySelector('[name="source-type"]:checked').value;
   const translate = message => window.ALLYSPAN_LOCALE?.messages[message] ?? message;
   const status = (id, message) => { field(id).textContent = message ? translate(message) : ''; };
   const escape = text => text.replace(/[&<>]/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;'})[char]);
@@ -42,7 +43,7 @@
   };
 
   function renderCitation() {
-    const type = value('type');
+    const type = sourceType();
     const title = value('title');
     const description = value('description');
     const authors = authorsFrom(value('authors'));
@@ -129,7 +130,7 @@
 
   const form = field('citation-form');
   function syncFields() {
-    const type = value('type');
+    const type = sourceType();
     for (const name of ['journal', 'book', 'web']) {
       field(name + '-fields').hidden = type !== (name === 'web' ? 'webpage' : name);
     }
@@ -137,15 +138,19 @@
     field('doi-fields').hidden = type === 'webpage';
   }
   let revision = 0;
-  form.addEventListener('input', () => {
+  function clearResult() {
     revision += 1;
     field('copy').disabled = true;
     field('reference').hidden = field('citations').hidden = true;
     field('empty-reference').hidden = false;
     status('citation-error', '');
     status('copy-status', '');
+  }
+  form.addEventListener('input', clearResult);
+  document.querySelector('.apa-source-types').addEventListener('change', () => {
+    syncFields();
+    clearResult();
   });
-  field('type').addEventListener('change', syncFields);
   form.addEventListener('submit', event => { event.preventDefault(); renderCitation(); });
   syncFields();
 
@@ -204,7 +209,7 @@
         clean(person.name) || [person.family, person.given, person.suffix].map(clean).filter(Boolean).join(', ')
       ).filter(Boolean).join('\n');
       const data = {
-        type, year, authors:authorText, title:subtitle && title && !title.toLowerCase().endsWith(subtitle.toLowerCase())
+        year, authors:authorText, title:subtitle && title && !title.toLowerCase().endsWith(subtitle.toLowerCase())
           ? title + ': ' + subtitle : title,
         journal:type === 'journal' ? clean(work['container-title']?.[0]) : '',
         volume:work.volume, issue:work.issue, pages:work.page,
@@ -213,6 +218,7 @@
         doiOut:doiFrom(work.DOI ?? '') || doi, url:'', date:'', description:'', site:'', retrieved:''
       };
       for (const [id, entry] of Object.entries(data)) field(id).value = entry ?? '';
+      field('type-' + type).checked = true;
       syncFields();
       renderCitation();
       status('lookup-status', 'Crossref details imported. Check them against the original source.');
