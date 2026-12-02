@@ -136,3 +136,59 @@ Unfinished entries remain in the open page; the form does not save them in brows
 If you choose a language, your browser saves that preference on this device.	Si eliges un idioma, tu navegador guarda esa preferencia en este dispositivo.	如果你选择了网站语言，浏览器会在此设备上保存你的语言偏好。
 ← Back	← Volver	← 返回
 Back to home	Volver al inicio	返回首页
+APA 7 Citation Generator	Generador de citas APA 7	APA 第 7 版引文生成器
+Free APA Citation Generator | Allyspan	Generador gratuito de citas APA | Allyspan	免费 APA 引文生成器 | Allyspan
+Format references and in-text citations	Da formato a referencias y citas en el texto	设置参考文献和文内引文的格式
+Create APA 7 references and in-text citations for journal articles, books, and webpages.	Crea referencias y citas en el texto en APA 7 para artículos, libros y páginas web.	为期刊文章、图书和网页生成 APA 第 7 版参考文献和文内引文。
+Citation details	Datos de la fuente	来源信息
+DOI lookup (optional)	Búsqueda por DOI (opcional)	按 DOI 查询（可选）
+Manual citation details stay in your browser. When you request a DOI lookup, Crossref receives the DOI and your connection information, including your IP address.	Los datos que introduces manualmente se quedan en tu navegador. Si solicitas una búsqueda por DOI, Crossref recibe el DOI y los datos de conexión, incluida tu dirección IP.	手动输入的引文信息保留在浏览器中。发起 DOI 查询时，Crossref 会收到 DOI 和连接信息，包括你的 IP 地址。
+Fill from DOI	Autocompletar con DOI	通过 DOI 填写
+Source type	Tipo de fuente	来源类型
+Journal article	Artículo de revista académica	期刊文章
+Book	Libro	图书
+Webpage	Página web	网页
+Authors	Autores	作者
+Enter one author per line. Use Last name, Given names for people and the full name for organizations. Leave blank when no author is credited.	Escribe un autor por línea. Para personas, usa el formato Apellido, Nombre(s). Para organizaciones, usa el nombre completo. Deja el campo vacío si no figura ningún autor.	每行输入一位作者。个人按“姓, 名”（使用英文逗号）填写，机构填写全名。未注明作者时留空。
+Year	Año	年份
+Month and day (if known)	Mes y día (si se conocen)	月和日（如已知）
+Use MM-DD, or just MM if the day is unknown.	Usa MM-DD o solo MM si no sabes el día.	使用 MM-DD；日期未知时仅填写 MM。
+Title	Título	标题
+Enter titles in APA sentence case and preserve proper nouns and acronyms. Keep the journal’s published capitalization.	Escribe los títulos con mayúsculas de tipo oración según APA y conserva los nombres propios y las siglas. Mantén las mayúsculas del nombre oficial de la revista.	按 APA 的句式大小写输入标题，并保留专有名词和缩写的大小写。期刊名称按出版时的写法输入。
+Description if there is no title	Descripción si no hay título	无标题时的描述
+Journal name	Nombre de la revista	期刊名称
+Volume	Volumen	卷
+Issue	Número	期
+Pages	Páginas	页码
+Article number (instead of pages)	Número de artículo (en lugar de páginas)	文章编号（替代页码）
+Publisher	Editorial	出版社
+Edition number (if beyond the first)	Número de edición (a partir de la segunda)	版次（第二版及以后）
+Site name	Nombre del sitio	网站名称
+Retrieval date (for unarchived content that changes)	Fecha de consulta (para contenido cambiante sin versión archivada)	检索日期（用于会变化且无存档的内容）
+Public URL (when applicable)	URL pública (si corresponde)	公开网址（如适用）
+For articles and books, use the DOI when available. Omit database URLs for ordinary articles and books.	Para artículos y libros, usa el DOI cuando esté disponible. Omite las URL de bases de datos en artículos y libros comunes.	文章和图书有 DOI 时请使用 DOI。普通文章和图书请省略数据库网址。
+Generate citation	Generar cita	生成引文
+Your citation	Tu cita	你的引文
+Reference list entry	Entrada de la lista de referencias	参考文献条目
+Your APA reference will appear here.	Tu referencia APA aparecerá aquí.	APA 参考文献将在此显示。
+Parenthetical citation	Cita entre paréntesis	括号式引文
+Narrative citation	Cita narrativa	叙述式引文
+Copy reference	Copiar referencia	复制参考文献
+Citations use English APA conventions. Verify the details against the original source and consult the APA examples for unusual sources.	Las citas siguen las convenciones de APA en inglés. Comprueba los datos con la fuente original y consulta los ejemplos de APA para fuentes poco comunes.	引文采用英文 APA 规范。请与原始来源核对信息，并参考 APA 示例处理少见的来源类型。
+Official APA reference examples	Ejemplos oficiales de referencias APA	APA 官方参考文献示例
+Enter a title or a description of the work.	Introduce un título o una descripción de la obra.	请输入作品标题或描述。
+Enter a four-digit year and a valid month or day.	Introduce un año de cuatro cifras y un mes o día válido.	请输入四位数年份以及有效的月份或日期。
+Enter a valid DOI.	Introduce un DOI válido.	请输入有效的 DOI。
+Enter an HTTP or HTTPS URL.	Introduce una URL con HTTP o HTTPS.	请输入 HTTP 或 HTTPS 网址。
+Enter a URL when using a retrieval date.	Introduce una URL si indicas una fecha de consulta.	填写检索日期时，请同时输入网址。
+Enter the edition as a number, such as 2.	Introduce la edición con un número, por ejemplo, 2.	请用数字填写版次，如 2。
+Reference copied.	Referencia copiada.	已复制参考文献。
+Could not copy automatically. Select and copy the reference manually.	No se pudo copiar automáticamente. Selecciona y copia la referencia manualmente.	无法自动复制。请选中参考文献并手动复制。
+Looking up DOI…	Buscando el DOI…	正在查询 DOI……
+Crossref could not find this DOI.	Crossref no encontró este DOI.	Crossref 未找到此 DOI。
+Crossref returned a source type this generator does not support.	Crossref devolvió un tipo de fuente que este generador no admite.	Crossref 返回了此工具暂不支持的来源类型。
+Your inputs changed during lookup. Run the lookup again to import the record.	Los datos cambiaron durante la búsqueda. Vuelve a buscar para importar el registro.	查询期间输入内容已更改。请重新查询以导入记录。
+Crossref details imported. Check them against the original source.	Datos de Crossref importados. Compruébalos con la fuente original.	已导入 Crossref 信息。请与原始来源核对。
+DOI lookup failed. Try again or enter the details manually.	No se pudo buscar el DOI. Inténtalo de nuevo o introduce los datos manualmente.	DOI 查询失败。请重试或手动填写。
+Use the generator to format references and in-text citations. Check every citation against the original source.	Usa el generador para dar formato a las referencias y citas en el texto. Comprueba cada cita con la fuente original.	使用生成器设置参考文献和文内引文的格式。请逐条与原始来源核对。
+Add a journal name, publisher, DOI, or URL as applicable so readers can find the source.	Añade el nombre de la revista, la editorial, el DOI o la URL, según corresponda, para que los lectores puedan localizar la fuente.	请根据来源类型补充期刊名称、出版社、DOI 或网址，以便读者查找原始来源。

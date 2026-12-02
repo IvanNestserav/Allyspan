@@ -17,7 +17,8 @@ PAGES = ['index.html','about/allyspan-and-logo/index.html','about/our-mission/in
  'showcase/publications/index.html','showcase/how-to-publish/index.html',
  'showcase/submit-your-work/index.html','showcase/submission-privacy/index.html']
 ARTICLE = 'showcase/publications/psychedelics-in-new-york-city/index.html'
-PAGES.extend([ARTICLE,'privacy/index.html'])
+APA = 'resources/apa-citation-generator/index.html'
+PAGES.extend([ARTICLE,'privacy/index.html',APA])
 ARTICLE_TEXT=json.loads((HERE/"nyc-article.json").read_text())
 def route(p): return '/' if p=='index.html' else '/'+p.removesuffix('index.html')
 ROUTES = [route(p) for p in PAGES]
@@ -30,6 +31,7 @@ assert len(DICTS['es'])==len(KEYS), 'Incomplete translation catalogue'
 for row in (HERE/'extras.tsv').read_text().splitlines():
  key,es,zh=row.split('\t');DICTS['es'][key]=es;DICTS['zh-Hans'][key]=zh
 META={
+ APA:('Crea referencias y citas en el texto en APA 7 para artículos, libros y páginas web.','为期刊文章、图书和网页生成 APA 第 7 版参考文献和文内引文。'),
  'resources/qr-studio/faq/index.html':('Aprende a crear, descargar, probar e imprimir códigos QR gratis, proteger tus enlaces y usarlos en clases y talleres.','了解如何创建、下载、测试与打印免费二维码，如何保护链接隐私，以及如何用于课堂和工作坊。'),
  'index.html':('Explora la misión de Allyspan, Classroom Studio multilingüe, el generador QR gratis y nuestras publicaciones comunitarias.','了解 Allyspan 的社区使命、多语言 Classroom Studio、免费二维码生成器与社区议题出版物。'),
  'about/allyspan-and-logo/index.html':('Conoce el significado del nombre Allyspan, su árbol y sol dorados, y nuestro compromiso con la dignidad y el apoyo.','了解 Allyspan 名称、金色树与太阳徽标的寓意，以及我们对尊严、联结与持续支持的承诺。'),
@@ -114,6 +116,9 @@ def prepare(source):
  source=re.sub(r'<(?:link|script)[^>]*data-language-asset[^>]*>(?:</script>)?','',source)
  source=re.sub(r'<section\b[^>]*id="languages-panel"[\s\S]*?</section>','',source)
  source=source.replace('data-panel="languages-panel"','data-language-open').replace('aria-controls="languages-panel"','').replace('aria-expanded="false" data-language-open','data-language-open')
+ tool = '<li><a href="/resources/apa-citation-generator/">APA 7 Citation Generator</a><p>Format references and in-text citations</p></li>'
+ if tool not in source:
+  source=re.sub(r'(<li><a[^>]*href="/resources/qr-studio/"[^>]*>.*?</li>)', lambda match:match[0]+tool,source,count=1)
  # The QR tool has its own compact header; give it the same globe entry point.
  if 'data-language-open' not in source:
   button='<button type="button" class="language-launch" data-language-open aria-label="Change language"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18M5 7h14M5 17h14"/></svg></button>'
@@ -135,7 +140,7 @@ for language in ['en','es','zh-Hans']:
   links+='<link data-site-language rel="alternate" hreflang="x-default" href="'+ORIGIN+route(page)+'">'
   assets='<link data-language-asset rel="stylesheet" href="/assets/i18n/language.css?v=3"><script data-language-asset src="/assets/i18n/'+language.lower()+'.js?v=3"></script><script data-language-asset src="/assets/i18n/language.js?v=3"></script>'
   if page in (ARTICLE,"showcase/publications/index.html"):assets=assets.replace("?v=3","?v=4")
-  assets=re.sub(r'(/assets/i18n/(?:en|es|zh-hans)\.js)\?v=\d+',r'\1?v=5',assets)
+  assets=re.sub(r'(/assets/i18n/(?:en|es|zh-hans)\.js)\?v=\d+',r'\1?v=6',assets)
   out=out.replace('</head>',links+assets+'</head>')
   if page=='resources/qr-studio/faq/index.html':
    def localize_faq_schema(match):
