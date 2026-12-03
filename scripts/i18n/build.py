@@ -115,11 +115,11 @@ def prepare(source):
  source=source.replace(board_link,'')
  source=re.sub(r'(<li><a href="/about/allyspan-and-logo/">Allyspan &amp; Logo</a></li>)',lambda match:match[0]+board_link,source,count=1)
 
- source=source.replace('href="/assets/footer-links.css"','href="/assets/footer-links.css?v=2"')
+ source=re.sub(r'href="/assets/footer-links\.css(?:\?v=\d+)?"','href="/assets/footer-links.css?v=4"',source)
  source=source.replace('<a href="/about/our-support/" data-menu-only>Programs</a>','<a href="/programs/" data-menu-only>Programs</a>')
  source=re.sub(r'<button[^>]*data-panel="support-panel"[^>]*>Support</button>','<a class="support-nav-link" href="/support/" data-menu-only>Support</a>',source)
  source=re.sub(r'<section\b[^>]*id="support-panel"[\s\S]*?</section>','',source)
- source=source.replace('<p>A basic guide for teachers and learners</p>','')
+ source=re.sub(r'(<section\b[^>]*id="resources-panel"[\s\S]*?</section>)',lambda panel:re.sub(r'<p\b[^>]*>.*?</p>','',panel[0],flags=re.S),source)
  source=re.sub(r"\.search-results:empty::before\{[^}]*Type to search Allyspan[^}]*\}",'',source)
 
  if '/assets/navigation.js' not in source:
@@ -130,7 +130,7 @@ def prepare(source):
  source=re.sub(r'<(?:link|script)[^>]*data-language-asset[^>]*>(?:</script>)?','',source)
  source=re.sub(r'<section\b[^>]*id="languages-panel"[\s\S]*?</section>','',source)
  source=source.replace('data-panel="languages-panel"','data-language-open').replace('aria-controls="languages-panel"','').replace('aria-expanded="false" data-language-open','data-language-open')
- tool = '<li><a href="/resources/apa-citation-generator/">APA 7 Citation Generator</a><p>Format references and in-text citations</p></li>'
+ tool = '<li><a href="/resources/apa-citation-generator/">APA 7 Citation Generator</a></li>'
  if tool not in source:
   source=re.sub(r'(<li><a[^>]*href="/resources/qr-studio/"[^>]*>.*?</li>)', lambda match:match[0]+tool,source,count=1)
  # The QR tool has its own compact header; give it the same globe entry point.

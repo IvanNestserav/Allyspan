@@ -123,7 +123,11 @@ body .gold-inline-link, body footer.allyspan-plain-footer .footer-links .gold-in
 }
 @supports (background-clip: text) or (-webkit-background-clip: text) {
   @media (hover: hover) and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
-    body .gold-inline-link:hover, body footer.allyspan-plain-footer .footer-links .gold-inline-link:hover {
+    body .gold-inline-link:hover,
+    body footer.allyspan-plain-footer .footer-links .gold-inline-link:hover,
+    body :is(a.apa-reference-link, a.gold-button, a.studio-cta, a.qr-text-action,
+      a.publication-action, a.site-wordmark, .story-copy a.connect-email,
+      .article-back a.journal-back-link, .poll-jump a):hover {
       background: linear-gradient(110deg, #785816 42%, #a58234 50%, #785816 58%) 100% 0 / 250% 100%;
       background-clip: text;
       -webkit-background-clip: text;
@@ -143,7 +147,8 @@ body .gold-inline-link, body footer.allyspan-plain-footer .footer-links .gold-in
 .site-header .support-nav-link:hover { background: rgba(41,77,67,.08); }
 .site-header #search-panel { min-height: auto; }
 .site-header .search-results:empty { display: none; }
-.site-header #resources-panel li > a:only-child { display: inline-block; }
+.site-header #resources-panel ul { gap: 10px; }
+.site-header #resources-panel li > a:only-child { display: inline-block; padding-block: 3px; }
 .construction-intro { margin-bottom: 28px; }
 .construction-image { display: block; width: min(100%, 640px); height: auto; }
 .construction-contact { margin-top: 20px; }
