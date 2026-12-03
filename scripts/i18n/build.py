@@ -112,8 +112,8 @@ class Translator(HTMLParser):
 
 def prepare(source):
  board_link='<li><a href="/about/meet-the-board/">Meet the Board</a></li>'
- if board_link not in source:
-  source=re.sub(r'(<li><a href="/about/connect/">Connect</a></li>)',lambda match:board_link+match[0],source,count=1)
+ source=source.replace(board_link,'')
+ source=re.sub(r'(<li><a href="/about/allyspan-and-logo/">Allyspan &amp; Logo</a></li>)',lambda match:match[0]+board_link,source,count=1)
 
  source=source.replace('href="/assets/footer-links.css"','href="/assets/footer-links.css?v=2"')
  source=source.replace('<a href="/about/our-support/" data-menu-only>Programs</a>','<a href="/programs/" data-menu-only>Programs</a>')
