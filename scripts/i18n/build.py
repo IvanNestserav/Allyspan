@@ -18,7 +18,7 @@ PAGES = ['index.html','about/allyspan-and-logo/index.html','about/our-mission/in
  'showcase/submit-your-work/index.html','showcase/submission-privacy/index.html']
 ARTICLE = 'showcase/publications/psychedelics-in-new-york-city/index.html'
 APA = 'resources/apa-citation-generator/index.html'
-PAGES.extend([ARTICLE,'privacy/index.html',APA,'programs/index.html','support/index.html'])
+PAGES.extend([ARTICLE,'privacy/index.html',APA,'programs/index.html','support/index.html','about/meet-the-board/index.html'])
 ARTICLE_TEXT=json.loads((HERE/"nyc-article.json").read_text())
 def route(p): return '/' if p=='index.html' else '/'+p.removesuffix('index.html')
 ROUTES = [route(p) for p in PAGES]
@@ -31,6 +31,7 @@ assert len(DICTS['es'])==len(KEYS), 'Incomplete translation catalogue'
 for row in (HERE/'extras.tsv').read_text().splitlines():
  key,es,zh=row.split('\t');DICTS['es'][key]=es;DICTS['zh-Hans'][key]=zh
 META={
+ 'about/meet-the-board/index.html':('La página de la junta directiva de Allyspan está en construcción.','Allyspan 的董事会页面正在建设中。'),
  'programs/index.html':('La página de programas de Allyspan está en construcción.','Allyspan 的项目页面正在建设中。'),
  'support/index.html':('La página de apoyo de Allyspan está en construcción.','Allyspan 的支持页面正在建设中。'),
  APA:('Crea referencias y citas en el texto en APA 7 para artículos, libros y páginas web.','为期刊文章、图书和网页生成 APA 第 7 版参考文献和文内引文。'),
@@ -110,6 +111,10 @@ class Translator(HTMLParser):
   return out
 
 def prepare(source):
+ board_link='<li><a href="/about/meet-the-board/">Meet the Board</a></li>'
+ if board_link not in source:
+  source=re.sub(r'(<li><a href="/about/connect/">Connect</a></li>)',lambda match:board_link+match[0],source,count=1)
+
  source=source.replace('href="/assets/footer-links.css"','href="/assets/footer-links.css?v=2"')
  source=source.replace('<a href="/about/our-support/" data-menu-only>Programs</a>','<a href="/programs/" data-menu-only>Programs</a>')
  source=re.sub(r'<button[^>]*data-panel="support-panel"[^>]*>Support</button>','<a class="support-nav-link" href="/support/" data-menu-only>Support</a>',source)
@@ -149,7 +154,7 @@ for language in ['en','es','zh-Hans']:
   links+='<link data-site-language rel="alternate" hreflang="x-default" href="'+ORIGIN+route(page)+'">'
   assets='<link data-language-asset rel="stylesheet" href="/assets/i18n/language.css?v=3"><script data-language-asset src="/assets/i18n/'+language.lower()+'.js?v=3"></script><script data-language-asset src="/assets/i18n/language.js?v=3"></script>'
   if page in (ARTICLE,"showcase/publications/index.html"):assets=assets.replace("?v=3","?v=4")
-  assets=re.sub(r'(/assets/i18n/(?:en|es|zh-hans)\.js)\?v=\d+',r'\1?v=7',assets)
+  assets=re.sub(r'(/assets/i18n/(?:en|es|zh-hans)\.js)\?v=\d+',r'\1?v=8',assets)
   assets=re.sub(r'(/assets/i18n/(?:language\.css|language\.js))\?v=\d+',r'\1?v=8',assets)
   out=out.replace('</head>',links+assets+'</head>')
   if page=='resources/qr-studio/faq/index.html':
