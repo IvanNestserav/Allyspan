@@ -18,5 +18,12 @@
       }
     }
   ],
+  "d1_databases": [
+    {
+      "binding": "NEWSLETTER_DB",
+      "database_name": "allyspan-newsletter",
+      "database_id": "a99d5c99-2e2c-4e11-b2a0-caa9875534ff"
+    }
+  ],
   "preview_urls": false
 }

@@ -14,12 +14,12 @@ const words = s => (s.trim().match(/\S+/g)||[]).length;
 class Invalid extends Error {}
 function ready(env){return env.SUBMISSIONS_OPEN==='true' && Boolean(env.RESEND_API_KEY && env.TURNSTILE_SECRET_KEY && env.TURNSTILE_SITE_KEY && env.JOURNAL_RATE_LIMITER);}
 function response(origin,data,status=200){const headers={'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Vary':'Origin'};if(ORIGINS.has(origin))Object.assign(headers,{'Access-Control-Allow-Origin':origin,'Access-Control-Allow-Methods':'GET, POST, OPTIONS','Access-Control-Allow-Headers':'Content-Type','Access-Control-Max-Age':'600'});return new Response(status===204?null:JSON.stringify(data),{status,headers});}
-async function limitedBody(request){
+async function limitedBody(request,maxBytes=MAX_BODY_BYTES){
  const declared=Number(request.headers.get('Content-Length'));
- if(Number.isFinite(declared)&&declared>MAX_BODY_BYTES)throw new Invalid('Attachments must total no more than 10 MB.');
+ if(Number.isFinite(declared)&&declared>maxBytes)throw new Invalid('Attachments must total no more than 10 MB.');
  if(!request.body)throw new Invalid('The submission is empty.');
  const reader=request.body.getReader(),chunks=[];let size=0;
- try{while(true){const {done,value}=await reader.read();if(done)break;size+=value.byteLength;if(size>MAX_BODY_BYTES){await reader.cancel();throw new Invalid('Attachments must total no more than 10 MB.');}chunks.push(value);}}finally{reader.releaseLock();}
+ try{while(true){const {done,value}=await reader.read();if(done)break;size+=value.byteLength;if(size>maxBytes){await reader.cancel();throw new Invalid('Attachments must total no more than 10 MB.');}chunks.push(value);}}finally{reader.releaseLock();}
  return new Request(request.url,{method:'POST',headers:{'Content-Type':request.headers.get('Content-Type')||''},body:new Blob(chunks)}).formData();
 }
 function text(form,key,max=3000,required=true){const value=form.get(key);if(value!==null&&typeof value!=='string')throw new Invalid('A text field contains an invalid file.');const s=(value||'').trim();if((required&&!s)||s.length>max||/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/.test(s))throw new Invalid('Please check '+key+'.');return s;}
@@ -109,11 +109,44 @@ async function orcidRoute(request,env,send,origin,url){
  return response(origin,{error:'Not found'},404);
 }
 
+function newsletterReady(env){
+ return Boolean(env.NEWSLETTER_DB && env.JOURNAL_RATE_LIMITER && env.TURNSTILE_SITE_KEY && env.TURNSTILE_SECRET_KEY);
+}
+
+async function newsletterSignup(request,env,send,origin){
+ if(!ORIGINS.has(origin))return response(origin,{subscribed:false},403);
+ if(!newsletterReady(env))return response(origin,{subscribed:false},503);
+ const ip=request.headers.get('CF-Connecting-IP');
+ if(!ip)return response(origin,{subscribed:false},403);
+ if(!request.headers.get('Content-Type')?.startsWith('application/x-www-form-urlencoded'))return response(origin,{subscribed:false},415);
+ try{
+  if(!(await env.JOURNAL_RATE_LIMITER.limit({key:'newsletter:'+ip})).success)return response(origin,{subscribed:false},429);
+  const form=await limitedBody(request,4096);
+  const email=text(form,'email',254).toLowerCase(),token=text(form,'cf-turnstile-response',2048);
+  if(form.getAll('email').length!==1||form.getAll('consent').length!==1||
+     text(form,'consent',10)!=='on'||!/^[^\s<>(),;:"\\]+@[^\s<>(),;:"\\]+\.[^\s<>(),;:"\\]+$/.test(email))
+   return response(origin,{subscribed:false},400);
+  const result=await send('https://challenges.cloudflare.com/turnstile/v0/siteverify',{
+   method:'POST',headers:{'Content-Type':'application/json'},
+   body:JSON.stringify({secret:env.TURNSTILE_SECRET_KEY,response:token,remoteip:ip}),signal:AbortSignal.timeout(10000)
+  });
+  if(!result.ok)throw new Error('Verification unavailable');
+  const check=await result.json();
+  if(!check.success||check.hostname!==new URL(origin).hostname||check.action!=='newsletter-signup')
+   return response(origin,{subscribed:false},400);
+  await env.NEWSLETTER_DB.prepare(
+   'INSERT INTO newsletter_subscribers (email) VALUES (?) ON CONFLICT(email) DO NOTHING'
+  ).bind(email).run();
+  return response(origin,{subscribed:true});
+ }catch(error){return response(origin,{subscribed:false},error instanceof Invalid?400:503);}
+}
+
 export function createHandler(send=fetch){return async function handle(request,env){
  const origin=request.headers.get('Origin')||'',url=new URL(request.url);
  if(request.method==='OPTIONS')return response(origin,{},ORIGINS.has(origin)?204:403);
+ if(url.pathname==='/newsletter'&&request.method==='POST')return newsletterSignup(request,env,send,origin);
  if(url.pathname.startsWith('/orcid/'))return orcidRoute(request,env,send,origin,url);
- if(url.pathname==='/config'&&request.method==='GET')return response(origin,{open:ready(env),siteKey:ready(env)?env.TURNSTILE_SITE_KEY:null,maxAttachmentBytes:MAX_FILES_BYTES,version:1,orcid:orcidReady(env)});
+ if(url.pathname==='/config'&&request.method==='GET')return response(origin,{open:ready(env),siteKey:ready(env)?env.TURNSTILE_SITE_KEY:null,maxAttachmentBytes:MAX_FILES_BYTES,version:1,orcid:orcidReady(env),newsletter:newsletterReady(env),newsletterSiteKey:newsletterReady(env)?env.TURNSTILE_SITE_KEY:null});
  if(url.pathname!=='/submit'||request.method!=='POST')return response(origin,{error:'Not found.'},404);
  if(!ORIGINS.has(origin))return response(origin,{error:'This form must be opened on Allyspan.'},403);
  if(!ready(env))return response(origin,{error:'Submissions are not open yet.'},503);
