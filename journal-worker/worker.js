@@ -62,10 +62,58 @@ async function sendEmail(env,payload,key,send){
  const r=await send('https://api.resend.com/emails',{method:'POST',headers:{'Authorization':'Bearer '+env.RESEND_API_KEY,'Content-Type':'application/json','Idempotency-Key':key},body:JSON.stringify(payload),signal:AbortSignal.timeout(20000)});
  if(!r.ok)throw Error('Email service unavailable');const d=await r.json();if(typeof d.id!=='string')throw Error('Email service unavailable');return d.id;
 }
+
+const ORCID_CALLBACK='https://allyspan-journal-submissions.ivannestserav-msw.workers.dev/orcid/callback';
+const orcidReady=env=>Boolean(env.ORCID_CLIENT_ID&&env.ORCID_CLIENT_SECRET);
+const enc=new TextEncoder();
+const hex=bytes=>Array.from(new Uint8Array(bytes),b=>b.toString(16).padStart(2,'0')).join('');
+async function signature(env,value){
+ const key=await crypto.subtle.importKey('raw',enc.encode(env.ORCID_CLIENT_SECRET),{name:'HMAC',hash:'SHA-256'},false,['sign']);
+ return hex(await crypto.subtle.sign('HMAC',key,enc.encode('allyspan-orcid-v1:'+value)));
+}
+async function signed(env,data){const body=btoa(JSON.stringify(data));return body+'.'+await signature(env,body);}
+async function verified(env,token,kind){
+ if(!orcidReady(env)||typeof token!=='string'||token.length>2048)return null;
+ const [body,mac,extra]=token.split('.');if(!body||!mac||extra||!/^[a-f0-9]{64}$/.test(mac))return null;
+ const expected=await signature(env,body);let diff=0;for(let i=0;i<64;i++)diff|=mac.charCodeAt(i)^expected.charCodeAt(i);if(diff)return null;
+ try{const data=JSON.parse(atob(body));return data.kind===kind&&Number.isFinite(data.exp)&&data.exp>Date.now()?data:null;}catch{return null;}
+}
+function validOrcid(id){
+ if(typeof id!=='string'||!/^\d{4}-\d{4}-\d{4}-\d{3}[\dX]$/.test(id))return false;
+ const s=id.replaceAll('-','');let total=0;for(const c of s.slice(0,15))total=(total+Number(c))*2;
+ const check=(12-total%11)%11;return s[15]===(check===10?'X':String(check));
+}
+async function orcidRoute(request,env,send,origin,url){
+ if(!orcidReady(env))return response(origin,{error:'ORCID unavailable'},503);
+ if(url.pathname==='/orcid/start'&&request.method==='GET'){
+  const site=url.searchParams.get('origin'),nonce=url.searchParams.get('nonce');
+  if(!ORIGINS.has(site)||!nonce||!/^[a-f0-9-]{36}$/.test(nonce))return response(origin,{error:'Invalid request'},400);
+  const state=await signed(env,{kind:'state',site,nonce,exp:Date.now()+600000});
+  const target=new URL('https://orcid.org/oauth/authorize');target.search=new URLSearchParams({client_id:env.ORCID_CLIENT_ID,response_type:'code',scope:'/authenticate',redirect_uri:ORCID_CALLBACK,state}).toString();
+  return new Response(null,{status:302,headers:{Location:target.href,'Cache-Control':'no-store','Referrer-Policy':'no-referrer'}});
+ }
+ if(url.pathname==='/orcid/callback'&&request.method==='GET'){
+  const state=await verified(env,url.searchParams.get('state'),'state');
+  if(!state||!ORIGINS.has(state.site))return response(origin,{error:'Invalid or expired authorization'},400);
+  let proof='',id='';
+  try{
+   const code=url.searchParams.get('code');if(!code||url.searchParams.has('error'))throw Error();
+   const result=await send('https://orcid.org/oauth/token',{method:'POST',headers:{Accept:'application/json','Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({client_id:env.ORCID_CLIENT_ID,client_secret:env.ORCID_CLIENT_SECRET,grant_type:'authorization_code',code,redirect_uri:ORCID_CALLBACK}),signal:AbortSignal.timeout(15000)});
+   if(!result.ok)throw Error();const data=await result.json();if(!validOrcid(data.orcid))throw Error();id=data.orcid;
+   proof=await signed(env,{kind:'proof',id,nonce:state.nonce,exp:Date.now()+7200000});
+  }catch{}
+  const payload=JSON.stringify({type:'allyspan-orcid',nonce:state.nonce,id,proof});
+  const scriptNonce=hex(crypto.getRandomValues(new Uint8Array(16)));
+  return new Response('<!doctype html><meta charset="utf-8"><title>ORCID</title><p>Return to your submission.</p><script nonce="'+scriptNonce+'">if(window.opener){window.opener.postMessage('+payload+','+JSON.stringify(state.site)+');window.close();}</script>',{headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store','Referrer-Policy':'no-referrer','Content-Security-Policy':"default-src 'none'; script-src 'nonce-"+scriptNonce+"'; frame-ancestors 'none'; base-uri 'none'",'X-Content-Type-Options':'nosniff'}});
+ }
+ return response(origin,{error:'Not found'},404);
+}
+
 export function createHandler(send=fetch){return async function handle(request,env){
  const origin=request.headers.get('Origin')||'',url=new URL(request.url);
  if(request.method==='OPTIONS')return response(origin,{},ORIGINS.has(origin)?204:403);
- if(url.pathname==='/config'&&request.method==='GET')return response(origin,{open:ready(env),siteKey:ready(env)?env.TURNSTILE_SITE_KEY:null,maxAttachmentBytes:MAX_FILES_BYTES,version:1});
+ if(url.pathname.startsWith('/orcid/'))return orcidRoute(request,env,send,origin,url);
+ if(url.pathname==='/config'&&request.method==='GET')return response(origin,{open:ready(env),siteKey:ready(env)?env.TURNSTILE_SITE_KEY:null,maxAttachmentBytes:MAX_FILES_BYTES,version:1,orcid:orcidReady(env)});
  if(url.pathname!=='/submit'||request.method!=='POST')return response(origin,{error:'Not found.'},404);
  if(!ORIGINS.has(origin))return response(origin,{error:'This form must be opened on Allyspan.'},403);
  if(!ready(env))return response(origin,{error:'Submissions are not open yet.'},503);
@@ -78,6 +126,10 @@ export function createHandler(send=fetch){return async function handle(request,e
   const token=text(form,'cf-turnstile-response',2048),id=text(form,'submission-id',36);
   if(!/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(id))throw new Invalid('Please reopen the form and try again.');
   const {details,attachments}=await validate(form);
+  const proof=text(form,'orcid-proof',2048,false);
+  const identity=proof?await verified(env,proof,'proof'):null;
+  if(proof&&(!identity||identity.nonce!==id||!validOrcid(identity.id)||details.orcid!==identity.id))throw new Invalid('ORCID authorization expired or does not match. Reconnect or remove authentication.');
+  details['orcid-status']=identity?'Authenticated via ORCID':details.orcid?'Author-supplied (not authenticated)':'Not provided';
   const verification=await send('https://challenges.cloudflare.com/turnstile/v0/siteverify',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({secret:env.TURNSTILE_SECRET_KEY,response:token,remoteip:ip}),signal:AbortSignal.timeout(15000)});
   if(!verification.ok)throw Error('Verification unavailable');const v=await verification.json();
   if(!v.success||!['www.allyspan.org','allyspan.org'].includes(v.hostname)||v.action!=='journal-submit')return response(origin,{error:'Please complete the security check again.'},400);
