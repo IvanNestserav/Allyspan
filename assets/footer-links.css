@@ -161,5 +161,15 @@ body .gold-inline-link, body footer.allyspan-plain-footer .footer-links .gold-in
   font: inherit;
 }
 .newsletter-consent { display: flex; align-items: baseline; gap: 8px; }
-.newsletter-form button { min-height: 44px; padding: 8px 0; border: 0; background: none; font: inherit; cursor: pointer; }
+.newsletter-form button { position: relative; min-height: 44px; padding: 8px 14px; border: 0; background: none; font: inherit; cursor: pointer; }
+.newsletter-form button::before, .newsletter-form button::after {
+  content: "";
+  position: absolute;
+  width: 11px;
+  height: 8px;
+  border: solid #92772d;
+  pointer-events: none;
+}
+.newsletter-form button::before { top: 2px; left: 2px; border-width: 1px 0 0 1px; border-top-left-radius: 8px; }
+.newsletter-form button::after { bottom: 2px; right: 2px; border-width: 0 1px 1px 0; border-bottom-right-radius: 8px; }
 .newsletter-form button:disabled { opacity: .65; cursor: default; }
