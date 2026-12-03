@@ -116,3 +116,50 @@ html body footer.allyspan-plain-footer > span:last-child {
   justify-self: end;
   text-align: right;
 }
+
+body .gold-inline-link, body footer.allyspan-plain-footer .footer-links .gold-inline-link {
+  color: #785816 !important;
+  text-decoration: none;
+}
+@supports (background-clip: text) or (-webkit-background-clip: text) {
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+    body .gold-inline-link:hover, body footer.allyspan-plain-footer .footer-links .gold-inline-link:hover {
+      background: linear-gradient(110deg, #785816 42%, #a58234 50%, #785816 58%) 100% 0 / 250% 100%;
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: allyspan-link-shimmer 1.6s ease-out;
+    }
+  }
+}
+@keyframes allyspan-link-shimmer { to { background-position: -100% 0; } }
+
+.site-header .support-nav-link {
+  padding: 11px 13px;
+  border-radius: 999px;
+  white-space: nowrap;
+  text-decoration: none;
+}
+.site-header .support-nav-link:hover { background: rgba(41,77,67,.08); }
+.site-header #search-panel { min-height: auto; }
+.site-header .search-results:empty { display: none; }
+.site-header #resources-panel li > a:only-child { display: inline-block; }
+.construction-intro { margin-bottom: 28px; }
+.construction-image { display: block; width: min(100%, 640px); height: auto; }
+.construction-contact { margin-top: 20px; }
+.newsletter-form { max-width: 32rem; }
+.newsletter-form input[type="email"] {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 44px;
+  margin: 6px 0 12px;
+  padding: 8px 12px;
+  border: 1px solid #889c90;
+  border-radius: 8px;
+  color: #294d43;
+  background: #fffdf8;
+  font: inherit;
+}
+.newsletter-consent { display: flex; align-items: baseline; gap: 8px; }
+.newsletter-form button { min-height: 44px; padding: 8px 0; border: 0; background: none; font: inherit; cursor: pointer; }
+.newsletter-form button:disabled { opacity: .65; cursor: default; }
