@@ -173,3 +173,39 @@ body .gold-inline-link, body footer.allyspan-plain-footer .footer-links .gold-in
 .newsletter-form button::before { top: 2px; left: 2px; border-width: 1px 0 0 1px; border-top-left-radius: 8px; }
 .newsletter-form button::after { bottom: 2px; right: 2px; border-width: 0 1px 1px 0; border-bottom-right-radius: 8px; }
 .newsletter-form button:disabled { opacity: .65; cursor: default; }
+
+.home-emblem-shimmer { position: relative; display: inline-flex; }
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  @supports (mask-image: url('/assets/emblem.png')) or (-webkit-mask-image: url('/assets/emblem.png')) {
+    .home-emblem-shimmer::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      -webkit-mask: url('/assets/emblem.png') center / contain no-repeat;
+      mask: url('/assets/emblem.png') center / contain no-repeat;
+      background: linear-gradient(112deg, transparent 38%, #fff2be 50%, transparent 62%) 100% 0 / 270% 100%;
+      animation: allyspan-emblem-load 1.8s ease-in-out .25s 1 both;
+    }
+  }
+  @supports (background-clip: text) or (-webkit-background-clip: text) {
+    .site-header .site-wordmark > span {
+      animation: allyspan-wordmark-load 1.8s ease-in-out .25s 1;
+    }
+  }
+}
+@keyframes allyspan-emblem-load {
+  from { background-position: 100% 0; }
+  to { background-position: 0% 0; }
+}
+@keyframes allyspan-wordmark-load {
+  from, to {
+    background-image: linear-gradient(112deg, #92772d 39%, #c5aa65 50%, #92772d 61%);
+    background-size: 270% 100%;
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  from { background-position: 100% 0; }
+  to { background-position: 0% 0; }
+}
