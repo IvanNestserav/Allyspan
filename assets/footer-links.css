@@ -77,3 +77,29 @@ body main:has(+.footer-shell){padding-bottom:0;min-height:0}
     box-shadow:0 12px 24px rgba(18,56,47,.08);
   }
 }
+
+/* Interior pages share one footer measure, including pages with narrower content wrappers. */
+html body footer.allyspan-plain-footer:not(:has(> .footer-links)){
+  box-sizing:border-box;
+  position:relative;
+  left:50%;
+  transform:translateX(-50%);
+  width:min(1060px,calc(100vw - 40px));
+  max-width:none;
+  display:grid;
+  grid-template-columns:auto minmax(0,1fr);
+  align-items:baseline;
+  gap:12px;
+  margin:32px 0 28px;
+  padding:16px 0 0;
+  border-top:1px solid #ded8c9;
+  font-size:13px;
+}
+html body footer.allyspan-plain-footer:not(:has(> .footer-links))>span:first-child{
+  justify-self:start;
+  text-align:left;
+}
+html body footer.allyspan-plain-footer:not(:has(> .footer-links))>span:last-child{
+  justify-self:end;
+  text-align:right;
+}
