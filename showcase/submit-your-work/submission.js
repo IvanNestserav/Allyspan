@@ -28,6 +28,43 @@ el('preview-submission').addEventListener('click',()=>{if(validate()){summary(el
 // Live delivery is explicitly disabled until the Worker and receipt flow pass real delivery checks.
 const liveConfig=window.ALLYSPAN_JOURNAL||{},sendButton=el('send-submission');
 let apiBase='',securityWidget=null,securityToken='',sending=false,submissionId=null;
+
+let orcidProof='',orcidPopup=null,orcidNonce='';
+function setupOrcid(){
+ const field=el('orcid'),button=document.createElement('button'),status=document.createElement('p'),remove=document.createElement('button');
+ button.type=remove.type='button';button.className='gold-button';remove.className='secondary-button';
+ const labels={
+ en:['Connect ORCID iD','ORCID authenticated','Disconnect ORCID','Authorization not completed. You can try again.'],
+ es:['Conectar ORCID iD','ORCID autenticado','Desconectar ORCID','Autorización no completada. Puede intentarlo de nuevo.'],
+ 'zh-hans':['连接 ORCID iD','ORCID 已验证','断开 ORCID','授权未完成。您可以重试。'],
+ ru:['Подключить ORCID iD','ORCID подтверждён','Отключить ORCID','Авторизация не завершена. Попробуйте снова.'],
+ fr:['Connecter ORCID iD','ORCID authentifié','Déconnecter ORCID','Autorisation non terminée. Réessayez.'],
+ ar:['ربط ORCID iD','تم التحقق من ORCID','فصل ORCID','لم يكتمل التفويض. حاول مرة أخرى.'],
+ ur:['ORCID iD منسلک کریں','ORCID کی تصدیق ہو گئی','ORCID منقطع کریں','اجازت مکمل نہیں ہوئی۔ دوبارہ کوشش کریں۔'],
+ pt:['Conectar ORCID iD','ORCID autenticado','Desconectar ORCID','Autorização incompleta. Tente novamente.'],
+ ht:['Konekte ORCID iD','ORCID otantifye','Dekonekte ORCID','Otorizasyon pa fini. Eseye ankò.'],
+ bn:['ORCID iD সংযুক্ত করুন','ORCID যাচাই হয়েছে','ORCID বিচ্ছিন্ন করুন','অনুমোদন সম্পন্ন হয়নি। আবার চেষ্টা করুন।'],
+ ko:['ORCID iD 연결','ORCID 인증 완료','ORCID 연결 해제','인증이 완료되지 않았습니다. 다시 시도하세요.']
+ };
+ const lang=(document.documentElement.lang||'en').toLowerCase(),l=labels[lang]||labels[lang.split('-')[0]]||labels.en;
+ button.textContent=l[0];remove.textContent=l[2];remove.hidden=true;status.className='help';status.setAttribute('role','status');
+ field.parentElement.append(button,remove,status);
+ function clear(){orcidProof='';field.readOnly=false;remove.hidden=true;status.textContent='';button.hidden=false;}
+ remove.addEventListener('click',()=>{clear();field.value='';});
+ button.addEventListener('click',()=>{
+  submissionId??=crypto.randomUUID();orcidNonce=submissionId;
+  const u=new URL(apiBase+'/orcid/start');u.searchParams.set('origin',location.origin);u.searchParams.set('nonce',orcidNonce);
+  orcidPopup=window.open(u.href,'allyspan-orcid','popup,width=620,height=740');
+  if(!orcidPopup)status.textContent=l[3];
+ });
+ window.addEventListener('message',event=>{
+  if(event.origin!==apiBase||!orcidPopup||event.source!==orcidPopup||event.data?.type!=='allyspan-orcid'||event.data.nonce!==orcidNonce)return;
+  orcidPopup=null;
+  if(!event.data.proof||!event.data.id){status.textContent=l[3];return;}
+  orcidProof=event.data.proof;field.value=event.data.id;field.readOnly=true;button.hidden=true;remove.hidden=false;status.textContent=l[1];
+ });
+}
+
 const MAX_ATTACHMENT_BYTES=10*1024*1024;
 function totalBytes(){return ['manuscript','pdf','visuals'].reduce((sum,id)=>sum+[...el(id).files].reduce((n,f)=>n+f.size,0),0)}
 function fileSizeCheck(){const file=el('manuscript').files[0];el('manuscript').setCustomValidity(totalBytes()>MAX_ATTACHMENT_BYTES?t('Attachments must total no more than 10 MB.'):file&&!['docx','doc','pages','txt','rtf','odt'].includes(file.name.split('.').pop().toLowerCase())?t('Choose a supported file format.'):'')}
@@ -41,6 +78,7 @@ async function bootLive(){
   const candidate=new URL(liveConfig.apiBase);if(candidate.protocol!=='https:'||candidate.search||candidate.hash||candidate.pathname!=='/'||candidate.hostname==='www.allyspan.org')return;
   const res=await fetch(candidate.origin+'/config',{cache:'no-store',credentials:'omit'});if(!res.ok)throw Error();const cfg=await res.json();if(!cfg.open||!cfg.siteKey||cfg.maxAttachmentBytes!==MAX_ATTACHMENT_BYTES){problem(t('Submissions are temporarily unavailable. Please try again later.'));return;}
   apiBase=candidate.origin;
+  if(cfg.orcid===true)setupOrcid();
   const script=document.createElement('script');script.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';script.async=true;
   script.addEventListener('load',()=>{
    securityWidget=window.turnstile.render('#journal-security-check',{sitekey:cfg.siteKey,action:'journal-submit',appearance:'interaction-only',language:window.AllyspanI18n?.language==='zh-Hans'?'zh-cn':window.AllyspanI18n?.language||'en',callback:token=>{securityToken=token;refreshSend()},'expired-callback':()=>{securityToken='';refreshSend()},'error-callback':()=>{securityToken='';refreshSend()}});
@@ -53,7 +91,7 @@ async function bootLive(){
   script.addEventListener('error',()=>{apiBase='';refreshSend();problem(t('The security check could not load. Please try again later.'));});document.head.append(script);
  }catch{problem(t('The submission service could not be reached. Please try again later.'));}
 }
-function buildPayload(){const data=new FormData(form);form.querySelectorAll('#language-extra[hidden] input,#language-extra[hidden] textarea,#ethics-extra[hidden] textarea').forEach(input=>data.delete(input.name));data.set('submission-id',submissionId);data.set('cf-turnstile-response',securityToken);return data;}
+function buildPayload(){const data=new FormData(form);form.querySelectorAll('#language-extra[hidden] input,#language-extra[hidden] textarea,#ethics-extra[hidden] textarea').forEach(input=>data.delete(input.name));data.set('submission-id',submissionId);if(orcidProof)data.set('orcid-proof',orcidProof);data.set('cf-turnstile-response',securityToken);return data;}
 sendButton.addEventListener('click',async()=>{
  if(sending||!apiBase||!securityToken)return;
  for(let i=0;i<steps.length;i++){const invalid=[...steps[i].querySelectorAll('input,textarea,select')].find(input=>!input.closest('#language-extra[hidden],#ethics-extra[hidden]')&&!input.checkValidity());if(invalid){show(i);invalid.reportValidity();return;}}

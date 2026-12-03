@@ -103,3 +103,16 @@ html body footer.allyspan-plain-footer:not(:has(> .footer-links))>span:last-chil
   justify-self:end;
   text-align:right;
 }
+
+/* The footer provides the closing divider after the final content section. */
+main.story-main > section:last-child {
+  border-bottom: 0;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+html body footer.allyspan-plain-footer > span:last-child {
+  grid-column: -2 / -1;
+  justify-self: end;
+  text-align: right;
+}
