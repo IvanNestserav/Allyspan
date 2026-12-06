@@ -1,0 +1,35 @@
+.brand.holiday-evergreen {
+  position: relative;
+  width: 100%;
+}
+
+.brand.holiday-evergreen::before,
+.brand.holiday-evergreen::after {
+  content: "";
+  position: absolute;
+  width: clamp(96px, 15vw, 184px);
+  aspect-ratio: 3 / 2;
+  background: url("./holiday-evergreen.webp") center / contain no-repeat;
+  pointer-events: none;
+}
+
+.brand.holiday-evergreen::before {
+  top: 0;
+  left: 0;
+}
+
+.brand.holiday-evergreen::after {
+  top: 20px;
+  right: 0;
+  transform: scaleX(-1) rotate(-8deg);
+}
+
+@media (max-width: 600px) {
+  .brand.holiday-evergreen::before {
+    width: clamp(58px, 18vw, 96px);
+  }
+
+  .brand.holiday-evergreen::after {
+    content: none;
+  }
+}

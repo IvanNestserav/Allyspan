@@ -49,6 +49,11 @@ header.querySelector('input').addEventListener('input',()=>{const q=header.query
 })();</script><script>(()=>{const header=document.querySelector('.site-header');if(!header)return;const measure=()=>document.documentElement.style.setProperty('--site-header-height',header.getBoundingClientRect().height+'px');measure();new ResizeObserver(measure).observe(header);})();</script><script defer src="/assets/latest-publication.js"></script><script>
   // Restore the ordinary wordmark on January 2 in New York.
   if (Date.now() < Date.parse('2027-01-02T00:00:00-05:00')) {
+    const evergreenStyles = document.createElement('link');
+    evergreenStyles.rel = 'stylesheet';
+    evergreenStyles.href = '/assets/holiday-evergreen.css';
+    document.head.append(evergreenStyles);
+    document.querySelector('.brand').classList.add('holiday-evergreen');
     const hat = document.querySelector('.holiday-santa-hat');
     hat.setAttribute('href', '/assets/holiday-santa-hat.webp');
     hat.removeAttribute('display');
