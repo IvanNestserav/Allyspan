@@ -51,14 +51,14 @@ header.querySelector('input').addEventListener('input',()=>{const q=header.query
   if (Date.now() < Date.parse('2027-01-02T00:00:00-05:00')) {
     const evergreenStyles = document.createElement('link');
     evergreenStyles.rel = 'stylesheet';
-    evergreenStyles.href = '/assets/holiday-evergreen.css?v=ornaments-2026-v2';
+    evergreenStyles.href = '/assets/holiday-evergreen.css?v=ornaments-2026-v3';
     document.head.append(evergreenStyles);
     const brand = document.querySelector('.brand');
     brand.classList.add('holiday-evergreen');
     const details = document.createElement('span');
     details.className = 'holiday-details';
     details.setAttribute('aria-hidden', 'true');
-    details.innerHTML = '<span class="holiday-bauble"></span><span class="holiday-bauble"></span><span class="holiday-snowflake"></span>';
+    details.innerHTML = '<span class="holiday-bauble"></span><span class="holiday-bauble"></span><span class="holiday-snowflake"></span><span class="holiday-snowflake"></span><span class="holiday-snowflake"></span><span class="holiday-snowflake"></span>';
     brand.append(details);
     const hat = document.querySelector('.holiday-santa-hat');
     hat.setAttribute('href', '/assets/holiday-santa-hat.webp');
