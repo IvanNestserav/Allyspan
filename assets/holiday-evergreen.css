@@ -42,16 +42,16 @@
 
 .holiday-bauble {
   position: absolute;
-  top: 62px;
-  right: 30px;
+  top: 44px;
+  right: calc(50% - 255px);
   width: 26px;
   height: 132px;
   background: linear-gradient(#b89a52, #b89a52) top center / 1px calc(100% - 24px) no-repeat;
 }
 
 .holiday-bauble + .holiday-bauble {
-  top: 60px;
-  right: 66px;
+  top: 30px;
+  right: calc(50% - 221px);
   width: 20px;
   height: 111px;
   background-size: 1px calc(100% - 18px);
@@ -90,6 +90,34 @@
   background: url("./holiday-snowflake.webp") center / contain no-repeat;
 }
 
+.holiday-snowflake:nth-of-type(4) {
+  top: 25%;
+  bottom: auto;
+  left: 19%;
+  width: 22px;
+  height: 22px;
+  transform: rotate(17deg);
+}
+
+.holiday-snowflake:nth-of-type(5) {
+  top: 9%;
+  right: 22%;
+  bottom: auto;
+  left: auto;
+  width: 25px;
+  height: 25px;
+  transform: rotate(31deg);
+}
+
+.holiday-snowflake:nth-of-type(6) {
+  right: 11%;
+  bottom: 5%;
+  left: auto;
+  width: 29px;
+  height: 29px;
+  transform: rotate(-13deg);
+}
+
 @media (max-width: 600px) {
   .holiday-bauble {
     transform: scale(.7);
@@ -110,5 +138,28 @@
     left: 0;
     width: 19px;
     height: 19px;
+  }
+}
+
+@media (max-width: 600px) {
+  .holiday-snowflake:nth-of-type(4) {
+    top: 27%;
+    left: 9%;
+    width: 13px;
+    height: 13px;
+  }
+
+  .holiday-snowflake:nth-of-type(5) {
+    top: 4%;
+    right: 23%;
+    width: 15px;
+    height: 15px;
+  }
+
+  .holiday-snowflake:nth-of-type(6) {
+    right: 0;
+    bottom: 0;
+    width: 16px;
+    height: 16px;
   }
 }
