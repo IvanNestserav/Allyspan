@@ -53,7 +53,13 @@ header.querySelector('input').addEventListener('input',()=>{const q=header.query
     evergreenStyles.rel = 'stylesheet';
     evergreenStyles.href = '/assets/holiday-evergreen.css';
     document.head.append(evergreenStyles);
-    document.querySelector('.brand').classList.add('holiday-evergreen');
+    const brand = document.querySelector('.brand');
+    brand.classList.add('holiday-evergreen');
+    const details = document.createElement('span');
+    details.className = 'holiday-details';
+    details.setAttribute('aria-hidden', 'true');
+    details.innerHTML = '<span class="holiday-bauble"></span><span class="holiday-bauble"></span><span class="holiday-snowflake"></span>';
+    brand.append(details);
     const hat = document.querySelector('.holiday-santa-hat');
     hat.setAttribute('href', '/assets/holiday-santa-hat.webp');
     hat.removeAttribute('display');
