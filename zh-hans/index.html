@@ -48,14 +48,20 @@ header.querySelector('form').addEventListener('submit',e=>e.preventDefault());
 header.querySelector('input').addEventListener('input',()=>{const q=header.querySelector('input').value.trim().toLowerCase(),list=header.querySelector('.search-results');list.replaceChildren();if(!q)return;const found=index.filter(x=>(x.title+' '+x.text).toLowerCase().includes(q));found.forEach(x=>{const li=document.createElement('li'),el=document.createElement(x.url?'a':'button');el.textContent=x.title;if(x.url)el.href=x.url;else el.addEventListener('click',()=>{open(x.panel);x.panel.focus()});li.append(el);list.append(li)});if(!found.length){const li=document.createElement('li');li.textContent='No matching pages found';list.append(li)}});
 })();</script><script>(()=>{const header=document.querySelector('.site-header');if(!header)return;const measure=()=>document.documentElement.style.setProperty('--site-header-height',header.getBoundingClientRect().height+'px');measure();new ResizeObserver(measure).observe(header);})();</script><script defer src="/assets/latest-publication.js"></script><script>
   const hanukkahNow = Date.now();
-  if (hanukkahNow >= Date.parse('2026-12-04T17:15:00-05:00') &&
+  const hanukkahStart = Date.parse('2026-12-04T17:15:00-05:00');
+  if (hanukkahNow >= hanukkahStart &&
       hanukkahNow < Date.parse('2026-12-12T17:15:00-05:00')) {
+    const night = 1 + Math.floor((hanukkahNow - hanukkahStart) / 86_400_000);
+    const candlePositions = [55, 49, 43, 37, 27, 21, 15, 9];
+    const flame = (x, y) =>
+      `<path d="M0 -5C3 -2 2 0 0 0S-3 -2 0 -5Z" transform="translate(${x} ${y})" fill="#d5a548" stroke="none"/>`;
+    const flames = flame(32, 5) + candlePositions.slice(0, night).map(x => flame(x, 11)).join('');
     const greeting = document.createElement('p');
     greeting.lang = 'en';
     greeting.style.cssText = 'display:flex;align-items:center;justify-content:center;gap:10px;margin:20px 0 0;color:#92772d;font:1rem Georgia,serif';
     greeting.innerHTML = `<svg width="40" height="29" viewBox="0 0 64 46" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
       <path d="M32 9v32m-8 0h16M9 15v4a23 15 0 0 0 46 0v-4M15 15v4a17 11 0 0 0 34 0v-4M21 15v4a11 7 0 0 0 22 0v-4M27 15v4a5 3 0 0 0 10 0v-4"/>
-      <path d="M9 10h0m6 0h0m6 0h0m6 0h0m5-6h0m5 6h0m6 0h0m6 0h0m6 0h0" stroke-width="2.5"/>
+      ${flames}
     </svg><span>Happy Hanukkah</span>`;
     document.querySelector('.brand').append(greeting);
   }
