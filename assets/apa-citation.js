@@ -156,14 +156,17 @@
 
   field('copy').addEventListener('click', async () => {
     const reference = field('reference');
+    const formatted = '<p style="margin:0 0 0 0.5in;text-indent:-0.5in">' + reference.innerHTML + '</p>';
     try {
       try {
         await navigator.clipboard.write([new ClipboardItem({
-          'text/html': new Blob([reference.innerHTML], {type:'text/html'}),
+          'text/html': new Blob([formatted], {type:'text/html'}),
           'text/plain': new Blob([reference.textContent], {type:'text/plain'})
         })]);
       } catch {
         await navigator.clipboard.writeText(reference.textContent);
+        status('copy-status', 'Reference copied as plain text. Apply a 0.5-inch hanging indent after pasting.');
+        return;
       }
       status('copy-status', 'Reference copied.');
     } catch {
