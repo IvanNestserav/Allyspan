@@ -30,32 +30,761 @@
 @keyframes intake-shimmer{from{background-position:100% 50%}to{background-position:-100% 50%}}
 @media(prefers-reduced-motion:reduce),(forced-colors:active){.intake-submit:hover{animation:none;background:none;color:#806524}}
 @media(max-width:550px){.intake-grid{grid-template-columns:1fr}.story-main.intake-main{padding-inline:18px}}
+</style><style>
+.intake-full .section{min-width:0;padding:clamp(14px,4vw,24px);border:1px solid #ded8c9;border-radius:12px;background:#fffdf8}
+.intake-full .section-title{margin:0 0 6px;color:#294d43;font:400 clamp(21px,3.8vw,28px)/1.2 Georgia,serif}
+.intake-full .section-note,.intake-full .optional{font-size:.9rem;color:#52695f}
+.intake-full .question{margin-top:20px}.intake-full .question-label{display:block;margin:0 0 8px;font-weight:600;line-height:1.5}
+.intake-full .contact-grid,.intake-full .checkbox-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 16px}
+.intake-full .full-width{grid-column:1/-1}.intake-full .radio-row,.intake-full .checkbox-row{display:flex;flex-wrap:wrap;gap:4px 16px}
+.intake-full :is(.radio-item,.checkbox-item){display:flex;flex-wrap:wrap;align-items:center;gap:0 8px;min-width:0}
+.intake-full :is(.radio-item,.checkbox-item)>label{display:flex;align-items:center;min-height:44px;flex:1;cursor:pointer}
+.intake-full input:is([type=radio],[type=checkbox]){width:18px;height:18px;min-height:0;margin:0;accent-color:#294d43;flex:none}
+.intake-full :is(.inline-input,.inline-input-short){flex:1 0 100%}.intake-full .safety-box,.intake-full .resources-box{margin-top:20px;padding:12px 16px;background:#faf8f1;border:1px solid #ded8c9;border-radius:8px;line-height:1.55}
+.intake-full :is(.safety-box,.resources-box) h3{margin:0}.intake-full .resources-box ul{padding-inline-start:22px}
+@media(max-width:550px){.intake-full .contact-grid,.intake-full .checkbox-grid{grid-template-columns:1fr}}
 </style></head><body><a class="skip-content" href="#main-content">Skip to content</a><header class="site-header"><div class="header-matte" aria-hidden="true"></div><div class="header-row"><a class="site-wordmark" href="/" aria-label="Allyspan home"><span>Allyspan</span></a><nav aria-label="Main navigation"><button type="button" data-panel="about-panel" aria-expanded="false" aria-controls="about-panel">About Us</button><a href="/programs/" data-menu-only>Programs</a><a href="/intake/" data-menu-only>Intake</a><button type="button" data-panel="resources-panel" aria-expanded="false" aria-controls="resources-panel">Resources</button><button type="button" data-panel="students-panel" aria-expanded="false" aria-controls="students-panel">Students Initiative</button><button type="button" data-panel="showcase-panel" aria-expanded="false" aria-controls="showcase-panel">Showcase</button></nav><div class="header-tools"><button type="button" class="icon-button" data-language-open aria-label="Languages"  aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18M5 7h14M5 17h14"/></svg></button><button type="button" class="icon-button" data-panel="search-panel" aria-label="Search Allyspan" aria-controls="search-panel" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></button><a class="support-nav-link" href="/support/" data-menu-only>Support</a></div></div><section class="nav-panel" id="about-panel" aria-label="About Us" hidden><ul><li><a href="/about/allyspan-and-logo/">Allyspan &amp; Logo</a></li><li><a href="/about/meet-the-board/">Meet the Board</a></li><li><a href="/about/our-mission/">Our Mission</a></li><li><a href="/about/our-support/">Our Support</a></li><li><a href="/about/connect/">Connect</a></li></ul></section><section class="nav-panel" id="resources-panel" aria-label="Resources" hidden><ul><li><a href="/resources/introduction-to-classroom-studio/">Introduction to Classroom Studio</a></li><li><a class="studio-link" href="https://classroomstudio.allyspan.org/">Classroom Studio</a></li><li><a href="/resources/qr-studio/">Allyspan QR Studio</a></li><li><a href="/resources/apa-citation-generator/">APA 7 Citation Generator</a></li></ul></section><section class="nav-panel" id="students-panel" aria-label="Students Initiative" hidden><ul><li><span class="coming-item">Apply as Volunteer</span><small>Coming soon</small></li><li><span class="coming-item">Apply as Intern</span><small>Coming soon</small></li></ul></section><section class="nav-panel" id="showcase-panel" aria-label="Showcase" hidden><ul><li><a href="/showcase/how-to-publish/">How to Publish Your Work</a></li><li><a href="/showcase/publications/">Community Awareness Publications</a></li></ul></section><section class="nav-panel" id="search-panel" aria-label="Search Allyspan" hidden><form class="search-form" role="search"><input type="search" aria-label="Search the Allyspan website" placeholder="Search Allyspan" required></form><ul class="search-results" aria-live="polite"></ul></section></header><main class="story-main intake-main" id="main-content">
  <header class="story-intro"><h1>Intake</h1><p class="story-lead">Tell us what kind of support you’re looking for and how we can reach you safely.</p></header>
  <p class="intake-note">This form is for non-urgent requests. If you’re in immediate danger, call <a class="gold-inline-link" href="tel:911">911</a>. For crisis support, call or text <a class="gold-inline-link" href="tel:988">988</a>, or visit <a class="gold-inline-link" href="https://www.nyc.gov/site/doh/health/health-topics/988.page">NYC 988</a>.</p>
- <form class="intake-form" action="https://formsubmit.co/ivannestserav.msw@gmail.com" method="post">
-  <input type="hidden" name="_subject" value="Allyspan intake request">
-  <input type="hidden" name="_template" value="table">
-  <fieldset>
-   <legend>How to reach you</legend>
-   <div class="intake-grid">
-    <div class="intake-field"><label for="intake-name">Preferred name <span>(optional)</span></label><input id="intake-name" name="preferred_name" autocomplete="given-name" maxlength="100"></div>
-    <div class="intake-field"><label for="intake-language">Preferred language <span>(optional)</span></label><input id="intake-language" name="preferred_language" maxlength="80"></div>
-   </div>
-   <div class="intake-field"><label for="intake-contact">Safe email address or phone number</label><input id="intake-contact" name="safe_contact" aria-describedby="intake-contact-help" required maxlength="160"><small id="intake-contact-help">Give us one way to reach you safely.</small></div>
-   <div class="intake-grid">
-    <div class="intake-field"><label for="intake-method">How may we contact you?</label><select id="intake-method" name="contact_method" required><option value="">Choose a method</option><option>Email</option><option>Call, no voicemail</option><option>Call, voicemail is okay</option><option>Text message</option></select></div>
-    <div class="intake-field"><label for="intake-time">Safe time to contact you <span>(optional)</span></label><input id="intake-time" name="safe_contact_time" maxlength="100"></div>
-   </div>
-  </fieldset>
-  <fieldset>
-   <legend>What support are you looking for?</legend>
-   <div class="intake-field"><label for="intake-topic">Support area</label><select id="intake-topic" name="support_area" required><option value="">Choose a topic</option><option>Finding local resources</option><option>Housing, food, or benefits information</option><option>Learning or workshops</option><option>Community support</option><option>Something else or not sure</option></select></div>
-   <div class="intake-field"><label for="intake-note">Anything else we should know? <span>(optional)</span></label><textarea id="intake-note" name="support_summary" maxlength="500" aria-describedby="intake-note-help"></textarea><small id="intake-note-help">Keep it general. Please leave out diagnoses, medical records, ID numbers, and details about other people.</small></div>
-  </fieldset>
-  <p class="intake-note">FormSubmit processes this form and emails it to Allyspan. FormSubmit says it keeps submissions for 30 days. Read Allyspan’s <a class="gold-inline-link" href="/privacy/">privacy page</a> or <a class="gold-inline-link" href="mailto:hello@allyspan.org">email us</a> if you prefer.</p>
-  <button class="intake-submit" type="submit">Send intake request</button>
- </form>
+ <div id="intake-privacy" class="intake-note">Share what you’re comfortable putting in an email. You can skip any question. FormSubmit processes your responses, sends them to Allyspan’s intake inbox, and says it keeps submissions for 30 days. Please leave out ID numbers, medical records, and other people’s contact details. See <a class="gold-inline-link" href="/privacy/">Privacy</a> or <a class="gold-inline-link" href="mailto:hello@allyspan.org">contact Allyspan</a>.</div>
+<form class="intake-form intake-full" id="intakeForm" aria-describedby="intake-privacy" action="https://formsubmit.co/ivannestserav.msw@gmail.com" method="POST">
+            <!-- Hidden fields for FormSubmit -->
+            <input type="hidden" name="_subject" value="Allyspan intake request">
+            <input type="hidden" name="_template" value="table">
+
+            <!-- Section 1: About You -->
+            <div class="section">
+                <div class="section-header">
+                    <div>
+                        <h2 class="section-title">About You</h2>
+                        <div class="section-note">Share as much or as little as you like</div>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <p class="question-label" id="intake-question-1">What name would you like us to call you?</p>
+                    <input id="intake-preferred_name" type="text" name="preferred_name" placeholder="Your preferred name">
+                </div>
+
+                <div class="question">
+                    <p class="question-label" id="intake-question-2">What are your preferred pronouns? <span class="optional">(Optional)</span></p>
+                    <div class="checkbox-row">
+                        <div class="checkbox-item">
+                            <input type="checkbox" name="pronouns" value="She/Her" id="pronoun_she">
+                            <label for="pronoun_she">She/Her</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" name="pronouns" value="He/Him" id="pronoun_he">
+                            <label for="pronoun_he">He/Him</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" name="pronouns" value="They/Them" id="pronoun_they">
+                            <label for="pronoun_they">They/Them</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" name="pronouns" value="Other" id="pronoun_other">
+                            <label for="pronoun_other">Other:</label>
+                            <input id="intake-pronoun_other_text" type="text" name="pronoun_other_text" class="inline-input-short" placeholder="specify">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <p class="question-label" id="intake-question-3">What is the best way to reach you?</p>
+                    <div class="contact-grid">
+                        <div>
+                            <label style="font-size:0.9em; color:var(--text-soft);">Phone:</label>
+                            <input id="intake-phone" type="tel" name="phone" placeholder="(___) ___-____">
+                        </div>
+                        <div>
+                            <label style="font-size:0.9em; color:var(--text-soft);">Email:</label>
+                            <input type="email" name="email" placeholder="your@email.com" aria-label="email">
+                        </div>
+                        <div class="full-width">
+                            <div class="checkbox-row">
+                                <div class="checkbox-item">
+                                    <input type="checkbox" name="text_ok" value="Yes" id="text_yes">
+                                    <label for="text_yes">Text: Yes</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" name="text_ok" value="No" id="text_no">
+                                    <label for="text_no">Text: No</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <p class="question-label" id="intake-question-4">Is it okay to leave a voicemail?</p>
+                    <div class="radio-row">
+                        <div class="radio-item">
+                            <input type="radio" name="voicemail" value="Yes" id="vm_yes">
+                            <label for="vm_yes">Yes</label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" name="voicemail" value="No" id="vm_no">
+                            <label for="vm_no">No</label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" name="voicemail" value="Only say name" id="vm_name">
+                            <label for="vm_name">Only say it's from:</label>
+                            <input id="intake-voicemail_name" type="text" name="voicemail_name" class="inline-input" placeholder="name you choose">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <p class="question-label" id="intake-question-5">When is it safest or most convenient for us to contact you?</p>
+                    <div class="checkbox-row">
+                        <div class="checkbox-item">
+                            <input type="checkbox" name="contact_time" value="Morning" id="time_morning">
+                            <label for="time_morning">Morning</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" name="contact_time" value="Afternoon" id="time_afternoon">
+                            <label for="time_afternoon">Afternoon</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" name="contact_time" value="Evening" id="time_evening">
+                            <label for="time_evening">Evening</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" name="contact_time" value="Anytime" id="time_anytime">
+                            <label for="time_anytime">Anytime</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" name="contact_time" value="Other" id="time_other">
+                            <label for="time_other">Other:</label>
+                            <input id="intake-contact_time_other" type="text" name="contact_time_other" class="inline-input-short" placeholder="specify">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <p class="question-label" id="intake-question-6">Do you have any accessibility needs we should know about?</p>
+                    <textarea id="intake-accessibility_needs" name="accessibility_needs" rows="3" placeholder="Please describe any accessibility needs..."></textarea>
+                </div>
+
+                <div class="question">
+                    <p class="question-label" id="intake-question-7">Do you have a safe, stable place to stay right now?</p>
+                    <div class="radio-group">
+                        <div class="radio-item">
+                            <input type="radio" name="housing" value="Yes, stable housing" id="housing_stable">
+                            <label for="housing_stable">Yes, stable housing</label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" name="housing" value="With family/friends" id="housing_family">
+                            <label for="housing_family">With family/friends</label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" name="housing" value="Temporary housing/shelter" id="housing_temp">
+                            <label for="housing_temp">Temporary housing/shelter</label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" name="housing" value="Currently unhoused" id="housing_unhoused">
+                            <label for="housing_unhoused">Currently unhoused</label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" name="housing" value="At risk of losing housing" id="housing_risk">
+                            <label for="housing_risk">At risk of losing housing</label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" name="housing" value="Prefer not to say" id="housing_pns">
+                            <label for="housing_pns">Prefer not to say</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <p class="question-label" id="intake-question-8">Which NYC borough do you spend most of your time in?</p>
+                    <div class="checkbox-row">
+                        <div class="checkbox-item">
+                            <input type="checkbox" name="borough" value="Bronx" id="boro_bronx">
+                            <label for="boro_bronx">Bronx</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" name="borough" value="Brooklyn" id="boro_brooklyn">
+                            <label for="boro_brooklyn">Brooklyn</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" name="borough" value="Manhattan" id="boro_manhattan">
+                            <label for="boro_manhattan">Manhattan</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" name="borough" value="Queens" id="boro_queens">
+                            <label for="boro_queens">Queens</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" name="borough" value="Staten Island" id="boro_staten">
+                            <label for="boro_staten">Staten Island</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" name="borough" value="Prefer not to say" id="boro_pns">
+                            <label for="boro_pns">Prefer not to say</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 2: What Brings You Here? -->
+            <div class="section">
+                <div class="section-header">
+                    <h2 class="section-title">What Brings You Here?</h2>
+                </div>
+
+                <div class="question">
+                    <p class="question-label" id="intake-question-9">In your own words, what made you decide to reach out for support?</p>
+                    <textarea id="intake-what_brings_you" name="what_brings_you" rows="4" placeholder="Share as much or as little as you'd like..."></textarea>
+                </div>
+
+                <div class="question">
+                    <p class="question-label" id="intake-question-10">Is there anything urgent or time-sensitive we should know about?</p>
+                    <textarea id="intake-urgent-matters" name="urgent matters" rows="3" placeholder="Please let us know if there's anything urgent..."></textarea>
+                </div>
+
+                <div class="question">
+                    <p class="question-label" id="intake-question-11">Have you worked with a social worker or similar services before?</p>
+                    <div class="radio-group">
+                        <div class="radio-item">
+                            <input type="radio" name="previous_services" value="Yes, and it was helpful" id="prev_yes_help">
+                            <label for="prev_yes_help">Yes, and it was helpful</label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" name="previous_services" value="Yes, and it was not helpful" id="prev_yes_nohelp">
+                            <label for="prev_yes_nohelp">Yes, and it was not helpful</label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" name="previous_services" value="No, this is my first time" id="prev_no">
+                            <label for="prev_no">No, this is my first time</label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" name="previous_services" value="I am not sure" id="prev_unsure">
+                            <label for="prev_unsure">I am not sure</label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" name="previous_services" value="Prefer not to say" id="prev_pns">
+                            <label for="prev_pns">Prefer not to say</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 3: Areas Where You'd Like Support -->
+            <div class="section">
+                <div class="section-header">
+                    <h2 class="section-title">Areas Where You'd Like Support</h2>
+                    <div class="section-note">Check all that apply</div>
+                </div>
+
+                <div class="checkbox-grid">
+                    <div class="checkbox-item">
+                        <input type="checkbox" name="support_areas" value="Housing / Shelter assistance" id="sup_housing">
+                        <label for="sup_housing">Housing / Shelter assistance</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" name="support_areas" value="Food / Nutrition" id="sup_food">
+                        <label for="sup_food">Food / Nutrition (SNAP, food pantries, meals)</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" name="support_areas" value="Healthcare / Medical services" id="sup_health">
+                        <label for="sup_health">Healthcare / Medical services</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" name="support_areas" value="Mental health / Counseling" id="sup_mental">
+                        <label for="sup_mental">Mental health / Counseling</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" name="support_areas" value="Substance use / Recovery support" id="sup_substance">
+                        <label for="sup_substance">Substance use / Recovery support</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" name="support_areas" value="HIV/AIDS resources" id="sup_hiv">
+                        <label for="sup_hiv">HIV/AIDS resources &amp; support</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" name="support_areas" value="Employment / Job training" id="sup_employment">
+                        <label for="sup_employment">Employment / Job training</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" name="support_areas" value="Financial assistance / Benefits" id="sup_financial">
+                        <label for="sup_financial">Financial assistance / Benefits (SSI, SSDI, welfare)</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" name="support_areas" value="Legal help" id="sup_legal">
+                        <label for="sup_legal">Legal help (housing court, immigration, family law)</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" name="support_areas" value="Domestic violence / Safety planning" id="sup_dv">
+                        <label for="sup_dv">Domestic violence / Safety planning</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" name="support_areas" value="Childcare / Family services" id="sup_childcare">
+                        <label for="sup_childcare">Childcare / Family services</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" name="support_areas" value="Transportation assistance" id="sup_transport">
+                        <label for="sup_transport">Transportation assistance</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" name="support_areas" value="Education / School support" id="sup_education">
+                        <label for="sup_education">Education / School support</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" name="support_areas" value="Disability services / Accommodations" id="sup_disability">
+                        <label for="sup_disability">Disability services / Accommodations</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" name="support_areas" value="LGBTQ+ affirming resources" id="sup_lgbtq">
+                        <label for="sup_lgbtq">LGBTQ+ affirming resources</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" name="support_areas" value="Senior services" id="sup_senior">
+                        <label for="sup_senior">Senior services</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" name="support_areas" value="Veteran services" id="sup_veteran">
+                        <label for="sup_veteran">Veteran services</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" name="support_areas" value="Something else" id="sup_other">
+                        <label for="sup_other">Something else:</label>
+                        <input id="intake-support_areas_other" type="text" name="support_areas_other" class="inline-input" placeholder="please specify">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 4: What Would You Like From Your Social Worker? -->
+            <div class="section">
+                <div class="section-header">
+                    <h2 class="section-title">What Would You Like From Your Social Worker?</h2>
+                    <div class="section-note">Check all that apply</div>
+                </div>
+
+                
+
+                <div class="checkbox-grid">
+                    <div class="checkbox-item">
+                        <input type="checkbox" name="social_worker_help" value="Someone to listen" id="sw_listen">
+                        <label for="sw_listen">Someone to listen</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" name="social_worker_help" value="Help finding resources" id="sw_resources">
+                        <label for="sw_resources">Help finding resources</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" name="social_worker_help" value="Help understanding my options" id="sw_options">
+                        <label for="sw_options">Help understanding my options</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" name="social_worker_help" value="Help completing applications/forms" id="sw_forms">
+                        <label for="sw_forms">Help completing applications/forms</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" name="social_worker_help" value="Emotional support" id="sw_emotional">
+                        <label for="sw_emotional">Emotional support</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" name="social_worker_help" value="Help communicating with another agency" id="sw_communicate">
+                        <label for="sw_communicate">Help communicating with another agency</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" name="social_worker_help" value="Help making a plan" id="sw_plan">
+                        <label for="sw_plan">Help making a plan</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" name="social_worker_help" value="Advocacy" id="sw_advocacy">
+                        <label for="sw_advocacy">Advocacy</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" name="social_worker_help" value="I'm not sure yet" id="sw_unsure">
+                        <label for="sw_unsure">I'm not sure yet</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" name="social_worker_help" value="Something else" id="sw_other">
+                        <label for="sw_other">Something else:</label>
+                        <input type="text" name="social_worker_help_other" class="inline-input" placeholder="please specify" aria-label="Other kind of help">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 5: Your Comfort & Preferences -->
+            <div class="section">
+                <div class="section-header">
+                    <h2 class="section-title">Your Comfort &amp; Preferences</h2>
+                </div>
+
+                <div class="question">
+                    <p class="question-label" id="intake-question-12">What would make you feel most comfortable when meeting with a social worker?</p>
+                    <textarea id="intake-comfort" name="comfort" rows="3" placeholder="Share what would help you feel at ease..."></textarea>
+                </div>
+
+                <div class="question">
+                    <p class="question-label" id="intake-question-13">Where would you prefer to meet?</p>
+                    <div class="checkbox-row">
+                        <div class="checkbox-item">
+                            <input type="checkbox" name="meeting_location" value="At the social worker's office" id="loc_office">
+                            <label for="loc_office">At the social worker's office</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" name="meeting_location" value="At my home" id="loc_home">
+                            <label for="loc_home">At my home</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" name="meeting_location" value="At a community center" id="loc_community">
+                            <label for="loc_community">At a community center</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" name="meeting_location" value="Over the phone" id="loc_phone">
+                            <label for="loc_phone">Over the phone</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" name="meeting_location" value="Video call" id="loc_video">
+                            <label for="loc_video">Video call</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" name="meeting_location" value="Outdoors / Walk" id="loc_outdoor">
+                            <label for="loc_outdoor">Outdoors / Walk</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" name="meeting_location" value="Text-based only" id="loc_text">
+                            <label for="loc_text">Text-based only</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" name="meeting_location" value="Other" id="loc_other">
+                            <label for="loc_other">Other:</label>
+                            <input id="intake-meeting_location_other" type="text" name="meeting_location_other" class="inline-input-short" placeholder="specify">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <p class="question-label" id="intake-question-14">Has anything made it hard for you to ask for help in the past?</p>
+                    <textarea id="intake-barriers_to_help" name="barriers_to_help" rows="3" placeholder="It's okay to share - this helps us support you better..."></textarea>
+                </div>
+
+                <div class="question">
+                    <p class="question-label" id="intake-question-15">Are there any topics that feel especially difficult to talk about? <span class="optional">(It's okay to say — we can go slowly)</span></p>
+                    <textarea id="intake-difficult_topics" name="difficult_topics" rows="3" placeholder="Let us know if there are topics you'd like to approach gently..."></textarea>
+                </div>
+            </div>
+
+            <!-- Section 6: Your Strengths & Support System -->
+            <div class="section">
+                <div class="section-header">
+                    <h2 class="section-title">Your Strengths &amp; Support System</h2>
+                </div>
+
+                
+
+                <div class="question">
+                    <p class="question-label" id="intake-question-16">What are some things you are good at or proud of? <span class="optional">(No wrong answer)</span></p>
+                    <textarea id="intake-strengths" name="strengths" rows="3" placeholder="Celebrate yourself - what makes you proud?"></textarea>
+                </div>
+
+                <div class="question">
+                    <p class="question-label" id="intake-question-17">Who are the people (or pets!) in your life who support you?</p>
+                    <textarea id="intake-support_system" name="support_system" rows="3" placeholder="Name the people and furry friends who have your back..."></textarea>
+                </div>
+
+                <div class="question">
+                    <p class="question-label" id="intake-question-18">What helps you feel calm or grounded when things get stressful?</p>
+                    <textarea id="intake-coping_strategies" name="coping_strategies" rows="3" placeholder="What are your go-to calming activities or practices?"></textarea>
+                </div>
+            </div>
+
+            <!-- Section 7: Are You Safe Right Now? -->
+            <div class="section">
+                <div class="section-header">
+                    <h2 class="section-title">Are You Safe Right Now?</h2>
+                </div>
+
+                <div class="question">
+                    <p class="question-label" id="intake-question-19">Do you feel safe where you are living right now?</p>
+                    <div class="radio-group">
+                        <div class="radio-item">
+                            <input type="radio" name="safety_home" value="Yes" id="safe_yes">
+                            <label for="safe_yes">Yes</label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" name="safety_home" value="Mostly, but I have some concerns" id="safe_mostly">
+                            <label for="safe_mostly">Mostly, but I have some concerns</label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" name="safety_home" value="No, I do not feel safe" id="safe_no">
+                            <label for="safe_no">No, I do not feel safe</label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" name="safety_home" value="Prefer not to say" id="safe_pns">
+                            <label for="safe_pns">Prefer not to say</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <p class="question-label" id="intake-question-20">In the past month, have you had thoughts of hurting yourself or not wanting to be alive?</p>
+                    <div class="radio-group">
+                        <div class="radio-item">
+                            <input type="radio" name="self_harm_thoughts" value="No" id="sh_no">
+                            <label for="sh_no">No</label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" name="self_harm_thoughts" value="Yes, but I do not have a plan" id="sh_yes_noplan">
+                            <label for="sh_yes_noplan">Yes, but I do not have a plan</label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" name="self_harm_thoughts" value="Yes, and I am worried I might act on them" id="sh_yes_plan">
+                            <label for="sh_yes_plan">Yes, and I am worried I might act on them</label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" name="self_harm_thoughts" value="Prefer not to say" id="sh_pns">
+                            <label for="sh_pns">Prefer not to say</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="safety-box">
+                    <h3>Your safety matters most.</h3>
+                    <p>
+                        If you are in immediate danger, please call <strong>911</strong> or go to the nearest emergency room.<br>
+                        If you are thinking about hurting yourself or someone else, you can call or text <strong>988</strong> anytime — it's free and confidential.
+                    </p>
+                </div>
+
+                <div class="question">
+                    <p class="question-label" id="intake-question-21">Is anyone hurting you, threatening you, or making you feel afraid?</p>
+                    <div class="radio-group">
+                        <div class="radio-item">
+                            <input type="radio" name="being_hurt" value="No" id="hurt_no">
+                            <label for="hurt_no">No</label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" name="being_hurt" value="Yes" id="hurt_yes">
+                            <label for="hurt_yes">Yes</label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" name="being_hurt" value="I am not sure" id="hurt_unsure">
+                            <label for="hurt_unsure">I am not sure</label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" name="being_hurt" value="Prefer not to say" id="hurt_pns">
+                            <label for="hurt_pns">Prefer not to say</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <p class="question-label" id="intake-question-22">Do you have a safe person you can call if you need help right away?</p>
+                    <div class="radio-group">
+                        <div class="radio-item">
+                            <input type="radio" name="safe_person" value="Yes" id="sp_yes">
+                            <label for="sp_yes">Yes:</label>
+                            <input id="intake-safe_person_name" type="text" name="safe_person_name" class="inline-input" placeholder="name or contact">
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" name="safe_person" value="No" id="sp_no">
+                            <label for="sp_no">No</label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" name="safe_person" value="I am not sure" id="sp_unsure">
+                            <label for="sp_unsure">I am not sure</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 8: Practical Information -->
+            <div class="section">
+                <div class="section-header">
+                    <div>
+                        <h2 class="section-title">Practical Information</h2>
+                        <div class="section-note">This helps us connect you to the right NYC resources</div>
+                    </div>
+                </div>
+
+                
+
+                <div class="question">
+                    <p class="question-label" id="intake-question-23">Are you currently receiving any of these benefits? <span class="optional">(Check all that apply)</span></p>
+                    <div class="checkbox-grid">
+                        <div class="checkbox-item">
+                            <input type="checkbox" name="benefits" value="Medicaid" id="ben_medicaid">
+                            <label for="ben_medicaid">Medicaid</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" name="benefits" value="Medicare" id="ben_medicare">
+                            <label for="ben_medicare">Medicare</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" name="benefits" value="SNAP" id="ben_snap">
+                            <label for="ben_snap">SNAP (Food Stamps)</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" name="benefits" value="Cash Assistance" id="ben_cash">
+                            <label for="ben_cash">Cash Assistance (Welfare/TANF)</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" name="benefits" value="SSI/SSDI" id="ben_ssi">
+                            <label for="ben_ssi">SSI/SSDI</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" name="benefits" value="Section 8" id="ben_section8">
+                            <label for="ben_section8">Section 8 / Housing voucher</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" name="benefits" value="None of the above" id="ben_none">
+                            <label for="ben_none">None of the above</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <p class="question-label" id="intake-question-24">Do you have health insurance?</p>
+                    <div class="radio-row">
+                        <div class="radio-item">
+                            <input type="radio" name="health_insurance" value="Yes" id="hi_yes">
+                            <label for="hi_yes">Yes:</label>
+                            <input id="intake-health_insurance_name" type="text" name="health_insurance_name" class="inline-input" placeholder="insurance name">
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" name="health_insurance" value="No" id="hi_no">
+                            <label for="hi_no">No</label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" name="health_insurance" value="Not sure" id="hi_unsure">
+                            <label for="hi_unsure">Not sure</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <p class="question-label" id="intake-question-25">Are you currently working?</p>
+                    <div class="radio-group">
+                        <div class="radio-item">
+                            <input type="radio" name="employment" value="Yes, full-time" id="work_ft">
+                            <label for="work_ft">Yes, full-time</label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" name="employment" value="Yes, part-time" id="work_pt">
+                            <label for="work_pt">Yes, part-time</label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" name="employment" value="No, but looking" id="work_looking">
+                            <label for="work_looking">No, but looking</label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" name="employment" value="No, and not looking right now" id="work_notlooking">
+                            <label for="work_notlooking">No, and not looking right now</label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" name="employment" value="Unable to work due to health/disability" id="work_unable">
+                            <label for="work_unable">Unable to work due to health/disability</label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" name="employment" value="Retired" id="work_retired">
+                            <label for="work_retired">Retired</label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" name="employment" value="Student" id="work_student">
+                            <label for="work_student">Student</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="resources-box">
+                    <h3>NYC Resources Available 24/7</h3>
+                    <ul>
+                        <li><strong>988</strong> — Suicide &amp; Crisis Lifeline (call or text)</li>
+                        <li><strong>311</strong> — NYC Non-Emergency Services &amp; Info</li>
+                        <li><strong>1-800-621-HOPE (4673)</strong> — NYC Domestic Violence Hotline</li>
+                        
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Section 9: Anything Else -->
+            <div class="section">
+                <div class="section-header">
+                    <h2 class="section-title">Anything Else You Want Us to Know?</h2>
+                </div>
+
+                
+
+                <div class="question">
+                    <p class="question-label" id="intake-question-26">Is there anything else that would help us understand you better or support you more effectively?</p>
+                    <textarea id="intake-additional_info" name="additional_info" rows="5" placeholder="Share anything else you'd like us to know..."></textarea>
+                </div>
+            </div>
+
+            <!-- Submit Section -->
+            <div class="submit-section"><button type="submit" class="intake-submit">Send intake request</button></div>
+        </form>
+<script>(()=>{const form=document.getElementById('intakeForm');
+for(const question of form.querySelectorAll('.question')){
+ const prompt=question.querySelector('.question-label');
+ if(!prompt)continue;
+ question.setAttribute('role','group');
+ question.setAttribute('aria-labelledby',prompt.id);
+ const field=prompt.nextElementSibling;
+ if(field?.matches('input,textarea'))field.setAttribute('aria-labelledby',prompt.id);
+}
+        const checkboxGroups = [
+            ['pronouns', 'Preferred pronouns', 'pronoun_other_text'],
+            ['text_ok', 'Okay to text'],
+            ['contact_time', 'Best contact time', 'contact_time_other'],
+            ['borough', 'NYC borough'],
+            ['support_areas', 'Areas where support is needed', 'support_areas_other'],
+            ['social_worker_help', 'What the person would like from a social worker', 'social_worker_help_other'],
+            ['meeting_location', 'Preferred meeting location', 'meeting_location_other'],
+            ['benefits', 'Current benefits']
+        ];
+
+        function addCombinedAnswers(formData) {
+            checkboxGroups.forEach(([name, label, otherFieldName]) => {
+                const selected = Array.from(form.querySelectorAll(`input[type="checkbox"][name="${name}"]:checked`))
+                    .map(input => input.value)
+                    .filter(value => value !== 'Other' && value !== 'Something else');
+
+                if (otherFieldName) {
+                    const otherField = form.querySelector(`[name="${otherFieldName}"]`);
+                    const otherText = otherField ? otherField.value.trim() : '';
+                    const otherChecked = Array.from(form.querySelectorAll(`input[type="checkbox"][name="${name}"]:checked`))
+                        .some(input => input.value === 'Other' || input.value === 'Something else');
+
+                    if (otherChecked && otherText) {
+                        selected.push(`Other: ${otherText}`);
+                    } else if (otherChecked) {
+                        selected.push('Other');
+                    }
+                }
+
+                // Remove repeated checkbox values and replace them with one readable field.
+                formData.delete(name);
+                if (selected.length) formData.append(label, selected.join(', '));
+            });
+        }
+
+        // Keep the "Other" text fields connected to their checkbox choices.
+        checkboxGroups.forEach(([name, , otherFieldName]) => {
+            if (!otherFieldName) return;
+            const otherField = form.querySelector(`[name="${otherFieldName}"]`);
+            const otherCheckbox = Array.from(form.querySelectorAll(`input[type="checkbox"][name="${name}"]`))
+                .find(input => input.value === 'Other' || input.value === 'Something else');
+            if (!otherField || !otherCheckbox) return;
+
+            otherField.disabled = !otherCheckbox.checked;
+            otherField.addEventListener('input', () => {
+                if (otherField.value.trim()) otherCheckbox.checked = true;
+            });
+            otherCheckbox.addEventListener('change', () => {
+                otherField.disabled = !otherCheckbox.checked;
+                if (!otherCheckbox.checked) otherField.value = '';
+                if (otherCheckbox.checked) otherField.focus();
+            });
+        });
+
+
+form.addEventListener('formdata',event=>addCombinedAnswers(event.formData));})();</script>
 </main>
 <div class="story-main footer-shell"><footer class="story-footer allyspan-plain-footer"><span>Allyspan</span><span>Support that stays beside you</span></footer></div><!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "4dd389dda7f54af49f8d6b264951f6d4"}'></script><!-- End Cloudflare Web Analytics -->
 <script>(()=>{
