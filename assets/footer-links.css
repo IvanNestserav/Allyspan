@@ -214,3 +214,9 @@ body .gold-inline-link, body footer.allyspan-plain-footer .footer-links .gold-in
   from { background-position: 100% 0; }
   to { background-position: 0% 0; }
 }
+
+/* Keep the navigation flyouts attached to the header with rounded lower corners. */
+body .site-header .nav-panel {
+  inset-inline: clamp(8px, 2vw, 24px);
+  border-radius: 0 0 18px 18px;
+}
