@@ -54,12 +54,15 @@
   max-width:100%;
 }
 .intake-full :is(.radio-item,.checkbox-item):has(> :is(.inline-input,.inline-input-short))>label{
-  flex:0 1 auto;
-  min-width:0;
+  flex:0 0 auto;
+  max-width:45%;
+  overflow-wrap:anywhere;
 }
 .intake-full :is(.inline-input,.inline-input-short){
   flex:1 1 10rem;
   width:clamp(5rem,18vw,10rem);
+  box-sizing:border-box;
+  overflow-wrap:anywhere;
   min-height:44px;
   align-self:center;
   resize:none;
@@ -69,6 +72,11 @@
 }
 .intake-full .safety-box,.intake-full .resources-box{margin-top:20px;padding:12px 16px;background:#faf8f1;border:1px solid #ded8c9;border-radius:8px;line-height:1.55}
 .intake-full :is(.safety-box,.resources-box) h3{margin:0}.intake-full .resources-box ul{padding-inline-start:22px}
+@media(max-width:700px){
+  .intake-full :is(.radio-item,.checkbox-item):has(> :is(.inline-input,.inline-input-short)){flex:0 0 100%;width:100%;display:grid;grid-template-columns:auto fit-content(40%) minmax(0,1fr)}
+  .intake-full :is(.radio-item,.checkbox-item):has(> :is(.inline-input,.inline-input-short))>label{max-width:none}
+  .intake-full :is(.inline-input,.inline-input-short){width:100%;font-size:16px}
+}
 @media(max-width:550px){.intake-full .contact-grid,.intake-full .checkbox-grid{grid-template-columns:1fr}}
 </style></head><body><a class="skip-content" href="#main-content">Skip to content</a><header class="site-header"><div class="header-matte" aria-hidden="true"></div><div class="header-row"><a class="site-wordmark" href="/" aria-label="Allyspan home"><span>Allyspan</span></a><nav aria-label="Main navigation"><button type="button" data-panel="about-panel" aria-expanded="false" aria-controls="about-panel">About Us</button><a href="/programs/" data-menu-only>Programs</a><a href="/intake/" data-menu-only>Intake</a><button type="button" data-panel="resources-panel" aria-expanded="false" aria-controls="resources-panel">Resources</button><button type="button" data-panel="students-panel" aria-expanded="false" aria-controls="students-panel">Students Initiative</button><button type="button" data-panel="showcase-panel" aria-expanded="false" aria-controls="showcase-panel">Showcase</button></nav><div class="header-tools"><button type="button" class="icon-button" data-language-open aria-label="Languages"  aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18M5 7h14M5 17h14"/></svg></button><button type="button" class="icon-button" data-panel="search-panel" aria-label="Search Allyspan" aria-controls="search-panel" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></button><a class="support-nav-link" href="/support/" data-menu-only>Support</a></div></div><section class="nav-panel" id="about-panel" aria-label="About Us" hidden><ul><li><a href="/about/allyspan-and-logo/">Allyspan &amp; Logo</a></li><li><a href="/about/meet-the-board/">Meet the Board</a></li><li><a href="/about/our-mission/">Our Mission</a></li><li><a href="/about/our-support/">Our Support</a></li><li><a href="/about/connect/">Connect</a></li></ul></section><section class="nav-panel" id="resources-panel" aria-label="Resources" hidden><ul><li><a href="/resources/introduction-to-classroom-studio/">Introduction to Classroom Studio</a></li><li><a class="studio-link" href="https://classroomstudio.allyspan.org/">Classroom Studio</a></li><li><a href="/resources/qr-studio/">Allyspan QR Studio</a></li><li><a href="/resources/apa-citation-generator/">APA 7 Citation Generator</a></li></ul></section><section class="nav-panel" id="students-panel" aria-label="Students Initiative" hidden><ul><li><span class="coming-item">Apply as Volunteer</span><small>Coming soon</small></li><li><span class="coming-item">Apply as Intern</span><small>Coming soon</small></li></ul></section><section class="nav-panel" id="showcase-panel" aria-label="Showcase" hidden><ul><li><a href="/showcase/how-to-publish/">How to Publish Your Work</a></li><li><a href="/showcase/publications/">Community Awareness Publications</a></li></ul></section><section class="nav-panel" id="search-panel" aria-label="Search Allyspan" hidden><form class="search-form" role="search"><input type="search" aria-label="Search the Allyspan website" placeholder="Search Allyspan" required></form><ul class="search-results" aria-live="polite"></ul></section></header><main class="story-main intake-main" id="main-content">
  <header class="story-intro"><h1>Intake</h1><p class="story-lead">Tell us what kind of support you’re looking for and how we can reach you safely.</p></header>
@@ -819,6 +827,9 @@ if(!CSS.supports('field-sizing','content')){
    field.style.height='auto';
    field.style.height=(field.scrollHeight+field.offsetHeight-field.clientHeight)+'px';
   };
+  resize();
+  window.addEventListener('resize',resize);
+  document.fonts.ready.then(resize);
   field.addEventListener('input',resize);
   field.addEventListener('focus',resize);
   field.parentElement.addEventListener('change',resize);
