@@ -99,6 +99,7 @@
  <div id="intake-privacy" class="intake-note">Share what you’re comfortable putting in an email. You can skip any question. FormSubmit processes your responses, sends them to Allyspan’s intake inbox, and says it keeps submissions for 30 days. Please leave out ID numbers, medical records, and other people’s contact details. See <a class="gold-inline-link" href="/privacy/">Privacy</a> or <a class="gold-inline-link" href="mailto:hello@allyspan.org">contact Allyspan</a>.</div>
 <form class="intake-form intake-full" id="intakeForm" aria-describedby="intake-privacy" action="https://formsubmit.co/ivannestserav.msw@gmail.com" method="POST">
             <!-- Hidden fields for FormSubmit -->
+            <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
             <input type="hidden" name="_subject" value="Allyspan intake request">
             <input type="hidden" name="_next" value="https://www.allyspan.org/intake/confirmation/">
             <input type="hidden" name="_template" value="table">
@@ -769,6 +770,14 @@
             <!-- Submit Section -->
             <div class="submit-section"><button type="submit" class="intake-submit">Send intake request</button></div>
         </form>
+<p id="intake-status" role="status" tabindex="-1" style="scroll-margin-block:130px;color:#833e39;line-height:1.6"></p>
+<template id="intake-sent">
+  <header class="story-intro">
+    <h1 tabindex="-1">Thank you</h1>
+    <p class="story-lead">Your intake request was sent. If you shared a safe way to reach you, we’ll use it to follow up.</p>
+    <a class="gold-inline-link" href="https://www.allyspan.org/">Back to Allyspan</a>
+  </header>
+</template>
 <script>(()=>{const form=document.getElementById('intakeForm');
 for(const question of form.querySelectorAll('.question')){
  const prompt=question.querySelector('.question-label');
@@ -835,6 +844,47 @@ for(const question of form.querySelectorAll('.question')){
 
 
 form.addEventListener('formdata',event=>addCombinedAnswers(event.formData));
+const sendButton=form.querySelector('.intake-submit');
+const status=document.getElementById('intake-status');
+let sending=false;
+form.addEventListener('submit',async event=>{
+  event.preventDefault();
+  if(sending) return;
+  sending=true;
+  const controller=new AbortController();
+  const timer=setTimeout(()=>controller.abort(),30000);
+  try{
+    const data=new FormData(form);
+    data.delete('_next');
+    if(data.get('_honey')) throw new Error('Invalid submission');
+    sendButton.disabled=true;
+    form.inert=true;
+    status.textContent='Sending your request…';
+    const endpoint=new URL(form.action);
+    endpoint.pathname='/ajax'+endpoint.pathname;
+    const response=await fetch(endpoint.href,{
+      method:'POST',headers:{Accept:'application/json'},body:data,
+      signal:controller.signal,redirect:'error',credentials:'omit'
+    });
+    if(!response.ok) throw new Error('Request failed');
+    const result=await response.json();
+    if(result?.success!==true && result?.success!=='true') throw new Error('Unconfirmed');
+    const main=form.closest('main');
+    const confirmation=document.getElementById('intake-sent').content.cloneNode(true);
+    form.reset();
+    main.replaceChildren(confirmation);
+    main.querySelector('h1').focus({preventScroll:true});
+    window.scrollTo(0,0);
+  }catch{
+    form.inert=false;
+    sendButton.disabled=false;
+    sending=false;
+    status.textContent='We couldn’t confirm that your request was sent. Your answers are still here. Please check your connection and try again.';
+    status.focus();
+  }finally{
+    clearTimeout(timer);
+  }
+});
 if(!CSS.supports('field-sizing','content')){
  for(const field of form.querySelectorAll('textarea.inline-input,textarea.inline-input-short')){
   const resize=()=>{
