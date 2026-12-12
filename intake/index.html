@@ -59,7 +59,12 @@
 }
 .intake-full :is(.inline-input,.inline-input-short){
   flex:1 1 10rem;
-  width:clamp(7rem,24vw,15rem);
+  width:clamp(5rem,18vw,10rem);
+  min-height:44px;
+  align-self:center;
+  resize:none;
+  overflow:hidden;
+  field-sizing:content;
   min-width:0;
 }
 .intake-full .safety-box,.intake-full .resources-box{margin-top:20px;padding:12px 16px;background:#faf8f1;border:1px solid #ded8c9;border-radius:8px;line-height:1.55}
@@ -106,7 +111,7 @@
                         <div class="checkbox-item">
                             <input type="checkbox" name="pronouns" value="Other" id="pronoun_other">
                             <label for="pronoun_other">Other:</label>
-                            <input id="intake-pronoun_other_text" type="text" name="pronoun_other_text" class="inline-input-short" placeholder="specify">
+                            <textarea id="intake-pronoun_other_text" name="pronoun_other_text" class="inline-input-short" placeholder="specify" rows="1"></textarea>
                         </div>
                     </div>
                 </div>
@@ -151,7 +156,7 @@
                         <div class="radio-item">
                             <input type="radio" name="voicemail" value="Only say name" id="vm_name">
                             <label for="vm_name">Only say it's from:</label>
-                            <input id="intake-voicemail_name" type="text" name="voicemail_name" class="inline-input" placeholder="name you choose">
+                            <textarea id="intake-voicemail_name" name="voicemail_name" class="inline-input" placeholder="name you choose" rows="1"></textarea>
                         </div>
                     </div>
                 </div>
@@ -178,7 +183,7 @@
                         <div class="checkbox-item">
                             <input type="checkbox" name="contact_time" value="Other" id="time_other">
                             <label for="time_other">Other:</label>
-                            <input id="intake-contact_time_other" type="text" name="contact_time_other" class="inline-input-short" placeholder="specify">
+                            <textarea id="intake-contact_time_other" name="contact_time_other" class="inline-input-short" placeholder="specify" rows="1"></textarea>
                         </div>
                     </div>
                 </div>
@@ -371,7 +376,7 @@
                     <div class="checkbox-item">
                         <input type="checkbox" name="support_areas" value="Something else" id="sup_other">
                         <label for="sup_other">Something else:</label>
-                        <input id="intake-support_areas_other" type="text" name="support_areas_other" class="inline-input" placeholder="please specify">
+                        <textarea id="intake-support_areas_other" name="support_areas_other" class="inline-input" placeholder="please specify" rows="1"></textarea>
                     </div>
                 </div>
             </div>
@@ -425,7 +430,7 @@
                     <div class="checkbox-item">
                         <input type="checkbox" name="social_worker_help" value="Something else" id="sw_other">
                         <label for="sw_other">Something else:</label>
-                        <input type="text" name="social_worker_help_other" class="inline-input" placeholder="please specify" aria-label="Other kind of help">
+                        <textarea name="social_worker_help_other" class="inline-input" placeholder="please specify" aria-label="Other kind of help" rows="1"></textarea>
                     </div>
                 </div>
             </div>
@@ -475,7 +480,7 @@
                         <div class="checkbox-item">
                             <input type="checkbox" name="meeting_location" value="Other" id="loc_other">
                             <label for="loc_other">Other:</label>
-                            <input id="intake-meeting_location_other" type="text" name="meeting_location_other" class="inline-input-short" placeholder="specify">
+                            <textarea id="intake-meeting_location_other" name="meeting_location_other" class="inline-input-short" placeholder="specify" rows="1"></textarea>
                         </div>
                     </div>
                 </div>
@@ -601,7 +606,7 @@
                         <div class="radio-item">
                             <input type="radio" name="safe_person" value="Yes" id="sp_yes">
                             <label for="sp_yes">Yes:</label>
-                            <input id="intake-safe_person_name" type="text" name="safe_person_name" class="inline-input" placeholder="name or contact">
+                            <textarea id="intake-safe_person_name" name="safe_person_name" class="inline-input" placeholder="name or contact" rows="1"></textarea>
                         </div>
                         <div class="radio-item">
                             <input type="radio" name="safe_person" value="No" id="sp_no">
@@ -666,7 +671,7 @@
                         <div class="radio-item">
                             <input type="radio" name="health_insurance" value="Yes" id="hi_yes">
                             <label for="hi_yes">Yes:</label>
-                            <input id="intake-health_insurance_name" type="text" name="health_insurance_name" class="inline-input" placeholder="insurance name">
+                            <textarea id="intake-health_insurance_name" name="health_insurance_name" class="inline-input" placeholder="insurance name" rows="1"></textarea>
                         </div>
                         <div class="radio-item">
                             <input type="radio" name="health_insurance" value="No" id="hi_no">
@@ -806,7 +811,18 @@ for(const question of form.querySelectorAll('.question')){
         });
 
 
-form.addEventListener('formdata',event=>addCombinedAnswers(event.formData));})();</script>
+form.addEventListener('formdata',event=>addCombinedAnswers(event.formData));
+if(!CSS.supports('field-sizing','content')){
+ for(const field of form.querySelectorAll('textarea.inline-input,textarea.inline-input-short')){
+  const resize=()=>{
+   field.style.height='auto';
+   field.style.height=(field.scrollHeight+field.offsetHeight-field.clientHeight)+'px';
+  };
+  field.addEventListener('input',resize);
+  field.addEventListener('focus',resize);
+  field.parentElement.addEventListener('change',resize);
+ }
+}})();</script>
 </main>
 <div class="story-main footer-shell"><footer class="story-footer allyspan-plain-footer"><span>Allyspan</span><span>Support that stays beside you</span></footer></div><!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "4dd389dda7f54af49f8d6b264951f6d4"}'></script><!-- End Cloudflare Web Analytics -->
 <script>(()=>{
