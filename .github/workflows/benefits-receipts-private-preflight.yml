@@ -1,0 +1,80 @@
+name: Deploy private Allyspan production preflight
+on:
+  push:
+    branches: [ops/benefits-receipts-production]
+    paths: ['infra/benefits-intake/preflight-deploy-once']
+permissions: {}
+concurrency:
+  group: benefits-receipts-production-preflight
+  cancel-in-progress: false
+jobs:
+  deploy:
+    if: github.repository == 'IvanNestserav/Allyspan' && github.ref == 'refs/heads/ops/benefits-receipts-production'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: benefits-receipts-production
+    steps:
+      - name: Build restricted smoke-test bundle
+        env:
+          OPS_REV: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          src='https://raw.githubusercontent.com/IvanNestserav/Allyspan/49b6b1eb5980cdc96c58d4dff3d010c8931125b2'
+          curl -fsS --max-time 25 "$src/infra/benefits-intake/worker.mjs" -o source.mjs
+          curl -fsS --max-time 25 "$src/programs/benefits-intake/index.html" -o form.html
+          curl -fsS --max-time 25 "$src/programs/benefits-intake/thank-you/index.html" -o thanks.html
+          curl -fsS --max-time 25 "https://raw.githubusercontent.com/IvanNestserav/Allyspan/$OPS_REV/infra/benefits-intake/preflight-worker.mjs" -o preflight.mjs
+          python3 - <<'PY'
+          from pathlib import Path
+          import json
+          code=Path('source.mjs').read_text()
+          export='export default {fetch:worker.fetch,scheduled:worker.scheduled};'
+          assert code.count(export)==1
+          assert 'INTAKE_ENABLED' in code
+          form=Path('form.html').read_text()
+          substitutions=[
+             ('data-sitekey="CONFIGURE_BEFORE_MERGE"','data-sitekey="0x4AAAAAAG4BvXUqYpHboRu7"'),
+             ("credentials:'omit'", "credentials:'same-origin'"),
+             ("/programs/benefits-intake/thank-you/","/programs/benefits-intake-preflight/thank-you/"),
+             ('<h1 id="form-title">Request help with benefits</h1>', '<h1 id="form-title">Private Allyspan benefits preflight</h1><p><strong>One fictional test only.</strong> Keep the sample answers as shown; no real information is accepted.</p>'),
+             ('<option>Food (SNAP or WIC)</option>', '<option selected>Food (SNAP or WIC)</option>'),
+             ('<option>Find a program</option>', '<option selected>Find a program</option>'),
+             ('name="preferred_name" type="text"', 'name="preferred_name" value="Fictional production preflight" readonly type="text"'),
+             ('name="email" type="email"', 'name="email" value="test@example.com" readonly type="email"'),
+             ('name="phone" type="tel"', 'name="phone" readonly type="tel"'),
+             ('name="preferred_language" maxlength', 'name="preferred_language" readonly maxlength'),
+             ('placeholder="Keep it brief. Don’t include sensitive details."></textarea>', 'readonly>BY-PROD-SMOKE-01</textarea>'),
+          ]
+          for old,new in substitutions:
+              assert form.count(old)==1, old
+              form=form.replace(old,new)
+          wrapper=Path('preflight.mjs').read_text()
+          for marker,html in [("'__HTML_PROD_SMOKE__'",form),("'__HTML_PROD_THANKS__'",Path('thanks.html').read_text())]:
+              assert wrapper.count(marker)==1
+              wrapper=wrapper.replace(marker,json.dumps(html))
+          Path('worker.mjs').write_text(code.replace(export,'')+'\n'+wrapper)
+          PY
+          node --check worker.mjs
+      - name: Upload only to the Access-protected production receipt Worker
+        env:
+          CF_RECEIPTS_TOKEN: ${{ secrets.CF_RECEIPTS_TOKEN }}
+          CF_STAFF_DESTINATION: ${{ secrets.CF_STAFF_DESTINATION }}
+        run: |
+          set -euo pipefail
+          test -n "$CF_RECEIPTS_TOKEN"
+          test -n "$CF_STAFF_DESTINATION"
+          python3 - <<'PY'
+          import os,json
+          from pathlib import Path
+          cfg={"main_module":"worker.mjs","compatibility_date":"2026-12-19",
+            "keep_bindings":["secret_text","d1","ratelimit"],
+            "bindings":[{"type":"send_email","name":"INTAKE_MAIL","destination_address":os.environ["CF_STAFF_DESTINATION"]}],
+            "observability":{"enabled":False}}
+          Path("metadata.json").write_text(json.dumps(cfg))
+          PY
+          curl --fail --silent --show-error --max-time 25 -X PUT \
+            'https://api.cloudflare.com/client/v4/accounts/e594ef97fe0a89c2e669229ac2c65cfc/workers/scripts/allyspan-benefits-receipts' \
+            -H "Authorization: Bearer $CF_RECEIPTS_TOKEN" \
+            --form 'metadata=@metadata.json;type=application/json' \
+            --form 'worker.mjs=@worker.mjs;type=application/javascript+module' -o upload.json
+          jq -e '.success == true' upload.json >/dev/null
