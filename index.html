@@ -60,7 +60,14 @@ body{background-color:#fdfbf5;background-image:url('/assets/ivory-background.web
 .byu-link::before,.byu-link::after{content:"";position:absolute;pointer-events:none;width:15px;height:11px;border:solid #967322}
 .byu-link::before{top:0;left:0;border-width:1px 0 0 1px;border-start-start-radius:11px}
 .byu-link::after{right:0;bottom:0;border-width:0 1px 1px 0;border-end-end-radius:11px}
-.byu-promo .byu-link:hover,.byu-promo .byu-link:focus-visible{color:#60460e!important;background:linear-gradient(110deg,transparent,#f6e6ae 48%,transparent)}
+.byu-promo .byu-link:hover,.byu-promo .byu-link:focus-visible{color:#60460e!important;background-color:#f6eccd}
+@media(prefers-reduced-motion:no-preference){
+.byu-promo .byu-link{background-image:linear-gradient(110deg,transparent 42%,#f6df9d 50%,transparent 58%);background-size:290% 100%;background-position:100% 0;animation:byu-gold-glint 1.85s .35s ease-in-out both}
+.byu-promo .byu-link:hover,.byu-promo .byu-link:focus-visible{animation:byu-gold-glint-interactive 1.2s ease-out both}
+}
+@media(forced-colors:active){.byu-promo .byu-link,.byu-promo .byu-link:hover,.byu-promo .byu-link:focus-visible{animation:none;background-image:none}}
+@keyframes byu-gold-glint{to{background-position:0 0}}
+@keyframes byu-gold-glint-interactive{to{background-position:0 0}}
 .byu-link:focus-visible{outline:2px solid #715413;outline-offset:4px}
 .byu-art{position:absolute;bottom:0;right:0;z-index:0;display:block;width:42%;height:auto;pointer-events:none}
 @media(max-width:740px){.byu-promo{margin-bottom:42px}.byu-copy{width:auto;padding:24px 20px 16px}.byu-copy h2{font-size:42px;margin-bottom:10px}.byu-summary{font-size:16px}.byu-promo .byu-link{font-size:16px;margin-top:24px}.byu-art{position:static;width:100%}}
