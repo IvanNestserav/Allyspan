@@ -1,1 +1,1 @@
-Deploy the protected PR #80 fictional receipt fixture with same-origin Cloudflare Access credentials.
+Deploy diagnostic messages to the private staging Worker only, with all form submissions and email disabled.
