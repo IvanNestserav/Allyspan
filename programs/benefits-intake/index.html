@@ -103,6 +103,7 @@ header.querySelector('input').addEventListener('input',()=>{const q=header.query
 <label for="note">Anything else we should know? <span class="muted">(optional)</span></label><textarea id="note" name="short_note" maxlength="500" placeholder="Keep it brief. Don’t include sensitive details."></textarea>
 <p class="notice">Have a deadline? Contact the agency directly rather than waiting for Allyspan. For immediate danger call <a href="tel:911">911</a>; for crisis support call or text <a href="tel:988">988</a>.</p>
 <div id="intake-verification" class="notice" data-sitekey="CONFIGURE_BEFORE_MERGE"></div>
+<p id="intake-verification-status" class="notice" role="status">Checking the form’s security verification…</p>
 <div class="actions"><button type="submit" id="try" disabled>Send request</button></div>
 </form>
 <p class="success" id="done" role="status" tabindex="-1" hidden></p>
@@ -123,10 +124,21 @@ header.querySelector('input').addEventListener('input',()=>{const q=header.query
  window.benefitsVerificationReady=()=>{
   const key=guard.dataset.sitekey;
   if(key==='CONFIGURE_BEFORE_MERGE')return;
-  widget=window.turnstile.render(guard,{sitekey:key,action:'benefits_intake',
-   callback:()=>{if(state==='ready')send.disabled=false},
-   'expired-callback':()=>{send.disabled=true},
-   'error-callback':()=>{send.disabled=true}
+  const status=document.getElementById('intake-verification-status');
+  const update=text=>{if(status){status.hidden=!text;status.textContent=text}};
+  const blocked=(code)=>{
+   send.disabled=true;
+   const value=String(code??'');
+   const reference=/^[0-9]{6}$/.test(value)?' (Cloudflare code '+value+')':'';
+   update('The security check couldn’t finish'+reference+'. Nothing was sent. For help, contact hello@allyspan.org without including personal details.');
+   return true;
+  };
+  widget=window.turnstile.render(guard,{sitekey:key,action:'benefits_intake',retry:'never',
+   callback:()=>{if(state==='ready')send.disabled=false;update('Security check complete.')},
+   'expired-callback':()=>{send.disabled=true;update('The security check expired. Please wait for it to refresh.')},
+   'timeout-callback':()=>blocked(),
+   'unsupported-callback':()=>blocked(),
+   'error-callback':blocked
   });
  };
  async function sendPending(){
