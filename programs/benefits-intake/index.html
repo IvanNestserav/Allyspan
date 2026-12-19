@@ -2,11 +2,15 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://formsubmit.co; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://formsubmit.co; style-src 'self' 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
 <title>Benefits Beside You | Request help</title>
+
+<link rel="stylesheet" href="/assets/standalone-menu.css?v=1">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#fbf8ef;color:#234438;font:1rem/1.55 system-ui,sans-serif}main{max-width:43rem;margin:auto;padding:1.6rem 1rem 3rem}header{border-bottom:1px solid #dac9a8;padding-bottom:.65rem;font-weight:700;letter-spacing:.1em}h1,h2{font-family:Georgia,serif;line-height:1.12}h1{font-size:clamp(2rem,8vw,3.25rem);margin:.65rem 0}h2{font-size:1.8rem;margin:.25rem 0}.edition{color:#6a5121;font-size:.92rem}.panel{position:relative;margin-top:1.4rem;padding:1.25rem;background:#fffdf7}.panel:before,.panel:after{position:absolute;content:'';width:1.35rem;height:1.35rem;pointer-events:none;border:solid #ad8549;border-width:2px 0 0 2px;top:0;left:0}.panel:after{border-width:0 2px 2px 0;inset:auto 0 0 auto}button{background:#244638;color:white;border:0;border-radius:.4rem;font:inherit;font-weight:700;padding:.75rem 1rem;min-height:44px;cursor:pointer}button.secondary{background:transparent;color:#244638;border:1px solid #8c9a90}a{color:#264e3f}:focus-visible{outline:3px solid #976817;outline-offset:3px}label{display:block;font-weight:650;margin-top:1rem}input,select,textarea{display:block;width:100%;min-height:44px;font:inherit;color:inherit;background:white;border:1px solid #7c897d;border-radius:.3rem;padding:.5rem}textarea{min-height:5rem;resize:vertical}.actions{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.25rem}.notice{font-size:.92rem}.success{margin:1rem 0 0;padding:.75rem;background:#e8efe5}.muted{font-weight:400}[hidden]{display:none!important}
 </style>
+<body>
+<nav class="allyspan-compact-nav" aria-label="Main navigation"><a class="acn-brand" href="/" aria-label="Allyspan home">Allyspan</a><details class="acn-toggle"><summary>Main menu</summary><div class="acn-panel"><div class="acn-primary"><a href="/programs/">Beside You</a><a href="/intake/">Intake</a><a href="/support/">Support</a></div><div class="acn-group"><p class="acn-heading">About Us</p><div class="acn-links"><a href="/about/allyspan-and-logo/">Allyspan &amp; Logo</a><a href="/about/meet-the-board/">Meet the Board</a><a href="/about/our-mission/">Our Mission</a><a href="/about/our-support/">Our Support</a><a href="/about/connect/">Connect</a></div></div><div class="acn-group"><p class="acn-heading">Resources</p><div class="acn-links"><a href="/resources/introduction-to-classroom-studio/">Introduction to Classroom Studio</a><a href="https://classroomstudio.allyspan.org/">Classroom Studio</a><a href="/resources/qr-studio/">Allyspan QR Studio</a><a href="/resources/apa-citation-generator/">APA 7 Citation Generator</a></div></div><div class="acn-group"><p class="acn-heading">Showcase</p><div class="acn-links"><a href="/showcase/how-to-publish/">How to Publish Your Work</a><a href="/showcase/publications/">Community Awareness Publications</a></div></div></div></details></nav>
 <main><header>ALLYSPAN</header>
 <section class="panel" id="intake" aria-labelledby="form-title">
 <p class="edition">Beside You · New York City</p>
@@ -51,4 +55,5 @@ form.addEventListener('submit',async e=>{
  }finally{clearTimeout(timer);sending=false;send.disabled=false;}
 });
 </script>
+</body>
 </html>
