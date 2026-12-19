@@ -60,12 +60,13 @@ body{background-color:#fdfbf5;background-image:url('/assets/ivory-background.web
 .byu-link::before,.byu-link::after{content:"";position:absolute;pointer-events:none;width:15px;height:11px;border:solid #967322}
 .byu-link::before{top:0;left:0;border-width:1px 0 0 1px;border-start-start-radius:11px}
 .byu-link::after{right:0;bottom:0;border-width:0 1px 1px 0;border-end-end-radius:11px}
-.byu-promo .byu-link:hover,.byu-promo .byu-link:focus-visible{color:#60460e!important;background-color:#f6eccd}
+.byu-promo .byu-link:hover,.byu-promo .byu-link:focus-visible{color:#60460e!important}
 @media(prefers-reduced-motion:no-preference){
-.byu-promo .byu-link{background-image:linear-gradient(110deg,transparent 42%,#f6df9d 50%,transparent 58%);background-size:290% 100%;background-position:100% 0;animation:byu-gold-glint 1.85s .35s ease-in-out both}
-.byu-promo .byu-link:hover,.byu-promo .byu-link:focus-visible{animation:byu-gold-glint-interactive 1.2s ease-out both}
-}
-@media(forced-colors:active){.byu-promo .byu-link,.byu-promo .byu-link:hover,.byu-promo .byu-link:focus-visible{animation:none;background-image:none}}
+@supports ((background-clip:text) or (-webkit-background-clip:text)){
+.byu-promo .byu-link-label{background-image:linear-gradient(110deg,#6b5014 42%,#82651f 50%,#6b5014 58%);background-size:290% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:byu-gold-glint 1.85s .35s ease-in-out both}
+.byu-promo .byu-link:hover .byu-link-label,.byu-promo .byu-link:focus-visible .byu-link-label{animation:byu-gold-glint-interactive 1.2s ease-out both}
+}}
+@media(forced-colors:active){.byu-promo .byu-link-label,.byu-promo .byu-link:hover .byu-link-label,.byu-promo .byu-link:focus-visible .byu-link-label{animation:none;background-image:none;color:LinkText;-webkit-text-fill-color:currentColor}}
 @keyframes byu-gold-glint{to{background-position:0 0}}
 @keyframes byu-gold-glint-interactive{to{background-position:0 0}}
 .byu-link:focus-visible{outline:2px solid #715413;outline-offset:4px}
@@ -79,7 +80,7 @@ body{background-color:#fdfbf5;background-image:url('/assets/ivory-background.web
   <p class="byu-label">New program · New York City</p>
   <h2 id="beside-you-promo-title">Beside You</h2>
   <p class="byu-summary">Need help with rent, food or disability benefits? Find out where to apply and what to do if you’re denied.</p>
-  <a class="byu-link" href="/programs/">Explore Beside You</a>
+  <a class="byu-link" href="/programs/"><span class="byu-link-label">Explore Beside You</span></a>
  </div>
  <svg class="byu-art" viewBox="0 0 462 223" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
  <circle cx="286" cy="76" r="70" fill="#ead49e"/>
