@@ -1,0 +1,29 @@
+name: Deploy protected benefits staging
+on:
+  push:
+    branches: [ops/benefits-intake-private-staging]
+    paths: ['ops/benefits-intake-staging/deploy-once']
+permissions: {}
+jobs:
+  deploy:
+    if: github.repository == 'IvanNestserav/Allyspan' && github.ref == 'refs/heads/ops/benefits-intake-private-staging'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: benefits-stage-only
+    steps:
+      - name: Download the pinned Worker wrapper
+        run: |
+          curl --fail --silent --show-error --max-time 20 \
+            'https://raw.githubusercontent.com/IvanNestserav/Allyspan/6f0c8eb7e1c046426ba411da160ad6b12db8e4eb/ops/benefits-intake-staging/worker.js' -o worker.js
+          test -s worker.js
+      - name: Upload code to the previously protected Worker
+        env:
+          CF_STAGE_TOKEN: ${{ secrets.CF_STAGE_TOKEN }}
+        run: |
+          test -n "$CF_STAGE_TOKEN"
+          curl --fail-with-body --silent --show-error --max-time 30 -X PUT \
+            'https://api.cloudflare.com/client/v4/accounts/e594ef97fe0a89c2e669229ac2c65cfc/workers/scripts/allyspan-benefits-staging' \
+            -H "Authorization: Bearer $CF_STAGE_TOKEN" \
+            --form 'metadata={"main_module":"worker.js","compatibility_date":"2026-12-19","observability":{"enabled":false}};type=application/json' \
+            --form 'worker.js=@worker.js;type=application/javascript+module' -o upload.json
+          jq -e '.success == true' upload.json >/dev/null
