@@ -1,0 +1,21 @@
+/* Allyspan navigation on pages without the full site header. */
+.allyspan-compact-nav{box-sizing:border-box;position:sticky;inset-block-start:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px;padding:4px clamp(12px,3vw,32px);padding-block-start:max(4px,env(safe-area-inset-top));border-bottom:1px solid #e7dfcb;background:#fdfbf5;color:#294d43;font:400 16px/1.45 Arial,sans-serif;text-align:start}
+.allyspan-compact-nav .acn-brand{display:inline-flex;align-items:center;min-height:44px;color:#715617;font:400 26px/1 Georgia,serif;text-decoration:none}
+.allyspan-compact-nav .acn-toggle{position:relative;display:block;margin:0}
+.allyspan-compact-nav .acn-toggle:not([open])>.acn-panel{display:none}
+.allyspan-compact-nav summary{box-sizing:border-box;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;cursor:pointer;list-style:none;border:1px solid #c9b583;border-radius:14px;background:#fffdf7;color:#294d43;font-weight:700}
+.allyspan-compact-nav summary::-webkit-details-marker{display:none}
+.allyspan-compact-nav summary::after{content:"";width:6px;height:6px;margin:0 0 3px 3px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.allyspan-compact-nav .acn-toggle[open]>summary::after{transform:rotate(225deg);margin-bottom:0}
+.allyspan-compact-nav .acn-panel{box-sizing:border-box;position:absolute;inset-block-start:calc(100% + 7px);inset-inline-end:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 12px;width:min(480px,calc(100vw - 30px));max-height:min(70vh,32rem);max-height:min(70dvh,32rem);overflow:auto;overscroll-behavior:contain;padding:12px;border:1px solid #e7dfcb;border-radius:24px;background:#fdfbf5;box-shadow:0 16px 44px #16372c24}
+.allyspan-compact-nav .acn-primary{display:grid;grid-column:1/-1;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;border-bottom:1px solid #e7dfcb;padding-bottom:6px}
+.allyspan-compact-nav .acn-group{padding:4px 0;text-align:start}
+.allyspan-compact-nav .acn-group:last-child{grid-column:1/-1}
+.allyspan-compact-nav .acn-group:last-child .acn-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.allyspan-compact-nav .acn-heading{margin:8px 8px 3px;color:#715617;font:700 12px/1.4 Arial,sans-serif}
+.allyspan-compact-nav .acn-panel a{display:flex;align-items:center;min-height:44px;padding:6px 8px;border-radius:9px;color:#294d43;text-decoration:none;font:inherit;overflow-wrap:anywhere}
+.allyspan-compact-nav .acn-panel a:hover{background:#eeeee1}
+.allyspan-compact-nav a:focus-visible,.allyspan-compact-nav summary:focus-visible{outline:2px solid #785c1e;outline-offset:2px}
+@media(max-width:600px){.allyspan-compact-nav .acn-panel{border-radius:20px}}
+@media(max-width:355px){.allyspan-compact-nav .acn-panel{grid-template-columns:minmax(0,1fr)}.allyspan-compact-nav .acn-group:last-child .acn-links{grid-template-columns:minmax(0,1fr)}}
+@media print{.allyspan-compact-nav{display:none}}
