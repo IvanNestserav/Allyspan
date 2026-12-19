@@ -14,12 +14,12 @@ jobs:
     timeout-minutes: 5
     environment: benefits-stage-only
     steps:
-      - name: Build pinned PR 80 Worker for the private fictional fixture only
+      - name: Build the pinned diagnostics-only private preview
         env:
           STAGE_REV: ${{ github.sha }}
         run: |
           set -euo pipefail
-          base='https://raw.githubusercontent.com/IvanNestserav/Allyspan/4bdba98f86d7cca08e125ae7587fe770bd4db742'
+          base='https://raw.githubusercontent.com/IvanNestserav/Allyspan/d50f95ab54641477bf0a1801c6c58b6530581b47'
           curl -fsS --max-time 25 "$base/infra/benefits-intake/worker.mjs" -o source.mjs
           curl -fsS --max-time 25 "$base/programs/benefits-intake/index.html" -o form.html
           curl -fsS --max-time 25 "$base/programs/benefits-intake/thank-you/index.html" -o thanks.html
@@ -31,12 +31,14 @@ jobs:
           export='export default {fetch:worker.fetch,scheduled:worker.scheduled};'
           assert mod.count(export)==1
           form=Path('form.html').read_text()
-          assert form.count("credentials:'omit'")==1
-          form=form.replace("credentials:'omit'", "credentials:'same-origin'")
+          assert "intake-verification-status" in form
+          form=form.replace('<button type="submit" id="try" disabled>Send request</button>', '<button type="button" id="try" disabled>Verification status only</button>')
+          form=form.replace("const form=document.getElementById('form');", "const form=document.getElementById('form');")
+          form=form.replace("const data=new FormData(form);", "return; const data=new FormData(form);")
           thanks=Path('thanks.html').read_text()
           assert form.count('data-sitekey="CONFIGURE_BEFORE_MERGE"')==1
           form=form.replace('data-sitekey="CONFIGURE_BEFORE_MERGE"', 'data-sitekey="0x4AAAAAAG3-Fx4zEahND-bu"')
-          banner='<p class="notice"><strong>Private staging.</strong> Fictional test only. Use Food (SNAP or WIC), Find a program, name Fictional staging test, email test@example.com, and note BY-STAGE-RCPT-01. Leave the other fields empty.</p>'
+          banner='<p class="notice"><strong>Private staging.</strong> Diagnostics only. Do not enter information. This preview cannot submit requests or send email.</p>'
           assert form.count('<h1 id="form-title">Request help with benefits</h1>')==1
           form=form.replace('<h1 id="form-title">Request help with benefits</h1>', '<h1 id="form-title">Request help with benefits</h1>'+banner)
           wrapper=Path('stage.mjs').read_text()
