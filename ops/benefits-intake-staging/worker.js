@@ -1,3 +1,4 @@
+// Private test only: reads the existing pinned PR #51 HTML.
 const host = "allyspan-benefits-staging.ivannestserav-msw.workers.dev";
 const path = "/programs/benefits-intake/";
 const source = "https://raw.githubusercontent.com/IvanNestserav/Allyspan/14b4357f53defe6d5d74fd376f6bf06b1b6746cd/programs/benefits-intake/index.html";
