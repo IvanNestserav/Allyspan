@@ -12,7 +12,7 @@ const nowSecs = () => Math.floor(Date.now()/1000);
 async function readBounded(req) {
   if (!req.body) throw Error('body');
   const reader = req.body.getReader();
-  const decoder = new TextDecoder('utf-8',{fatal:true});
+  const decoder = new TextDecoder('utf-8',{fatal:true,ignoreBOM:false});
   let bytes=0, text='';
   for (;;) {
     const {value,done} = await reader.read();

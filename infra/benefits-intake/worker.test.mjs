@@ -104,3 +104,37 @@ test('missing mail configuration makes a scheduled run visibly fail',async()=>{
  t.worker.scheduled({},t.env,ctx);
  await assert.rejects(ctx.done(),/configuration_missing/);
 });
+
+test('independent requests get distinct staff mail, while a receipt retry stays idempotent',async()=>{
+ const t=setup(), jobs=[],ctx={waitUntil:p=>jobs.push(p)};
+ const second={...t.data,id:crypto.randomUUID(),fields:{...t.data.fields,benefit_topic:'Housing or rent',help_needed:'Understand a letter or next step'}};
+ for(const data of [t.data,second]){
+   const response=await t.post(data,origin,ctx);
+   assert.equal(response.status,202);
+   assert.equal((await response.json()).reference,data.id);
+ }
+ assert.equal((await t.post(second,origin,ctx)).status,200);
+ await Promise.all(jobs);
+ await t.worker.deliver(t.env);
+ assert.equal(t.sent.length,2);
+ for(const data of [t.data,second]){
+   assert.ok(t.sent.some(m=>m.text.includes(data.id)&&m.text.includes(data.fields.benefit_topic)));
+ }
+ assert.equal(t.sql.prepare('SELECT count(*) AS n FROM intake_outbox WHERE notified IS NOT NULL AND payload IS NULL').get().n,2);
+});
+
+test('production configuration starts closed, targets only the intake API and schedules retries',async()=>{
+ const {releaseConfig}=await import('./production-config.mjs');
+ assert.throws(()=>releaseConfig(''));
+ const cfg=releaseConfig('team@example.com');
+ assert.equal(cfg.vars.INTAKE_ENABLED,'false');
+ assert.equal(cfg.vars.SITE_ORIGIN,origin);
+ assert.equal(cfg.workers_dev||cfg.preview_urls,false);
+ assert.deepEqual(cfg.routes.map(r=>r.pattern),['www.allyspan.org/api/benefits-intake']);
+ assert.deepEqual(cfg.triggers.crons,['*/2 * * * *']);
+ assert.equal(cfg.send_email[0].destination_address,'team@example.com');
+ assert.equal(cfg.vars.MAIL_TO,undefined);
+ assert.equal(releaseConfig('team@example.com',true).vars.INTAKE_ENABLED,'true');
+ const html=readFileSync(new URL('../../programs/benefits-intake/index.html',import.meta.url),'utf8');
+ assert.ok(html.includes('data-sitekey="0x4AAAAAAG4BvXUqYpHboRu7"'));
+});
