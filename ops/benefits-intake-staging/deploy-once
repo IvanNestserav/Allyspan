@@ -1,1 +1,1 @@
-Deploy the pinned PR #51 form wrapper to the existing Cloudflare Access-protected staging Worker only.
+Deploy the protected staging Worker with the form bundled from PR #51's pinned commit.
