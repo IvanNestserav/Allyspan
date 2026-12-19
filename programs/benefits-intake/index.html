@@ -22,7 +22,9 @@
 <select id="topic" name="benefit_topic" required><option value="">Choose one</option><option>Food (SNAP or WIC)</option><option>Cash assistance</option><option>Housing or rent</option><option>Health coverage</option><option>Social Security, SSI, or SSDI</option><option>Utility assistance</option><option>Other or not sure</option></select>
 <label for="need">What kind of help do you need?</label>
 <select id="need" name="help_needed" required><option value="">Choose one</option><option>Find a program</option><option>Get started with an application</option><option>Understand a letter or next step</option><option>Follow up on an application</option><option>Other or not sure</option></select>
+<label for="preferred-name">Name you’d like us to use <span class="muted">(optional)</span></label><input id="preferred-name" name="preferred_name" type="text" maxlength="100">
 <label for="reply">Email address where it’s safe to reply</label><input id="reply" name="email" type="email" required maxlength="254">
+<label for="phone">Phone number <span class="muted">(optional)</span></label><input id="phone" name="phone" type="tel" maxlength="40" aria-describedby="phone-note"><p class="notice" id="phone-note">Only share a number you’re comfortable including. We’ll reply by email.</p>
 <label for="lang">Preferred language <span class="muted">(optional)</span></label><input id="lang" name="preferred_language" maxlength="60">
 <label for="note">Anything else we should know? <span class="muted">(optional)</span></label><textarea id="note" name="short_note" maxlength="500" placeholder="Keep it brief. Don’t include sensitive details."></textarea>
 <p class="notice">Have a deadline? Contact the agency directly rather than waiting for Allyspan. For immediate danger call <a href="tel:911">911</a>; for crisis support call or text <a href="tel:988">988</a>.</p>
