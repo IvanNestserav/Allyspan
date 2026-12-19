@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://formsubmit.co; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>Benefits Beside You | Request help</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fbf8ef;color:#234438;font:1rem/1.55 system-ui,sans-serif}main{max-width:43rem;margin:auto;padding:1.6rem 1rem 3rem}header{border-bottom:1px solid #dac9a8;padding-bottom:.65rem;font-weight:700;letter-spacing:.1em}h1,h2{font-family:Georgia,serif;line-height:1.12}h1{font-size:clamp(2rem,8vw,3.25rem);margin:.65rem 0}h2{font-size:1.8rem;margin:.25rem 0}.edition{color:#6a5121;font-size:.92rem}.panel{position:relative;margin-top:1.4rem;padding:1.25rem;background:#fffdf7}.panel:before,.panel:after{position:absolute;content:'';width:1.35rem;height:1.35rem;pointer-events:none;border:solid #ad8549;border-width:2px 0 0 2px;top:0;left:0}.panel:after{border-width:0 2px 2px 0;inset:auto 0 0 auto}button{background:#244638;color:white;border:0;border-radius:.4rem;font:inherit;font-weight:700;padding:.75rem 1rem;min-height:44px;cursor:pointer}button.secondary{background:transparent;color:#244638;border:1px solid #8c9a90}a{color:#264e3f}:focus-visible{outline:3px solid #976817;outline-offset:3px}label{display:block;font-weight:650;margin-top:1rem}input,select,textarea{display:block;width:100%;min-height:44px;font:inherit;color:inherit;background:white;border:1px solid #7c897d;border-radius:.3rem;padding:.5rem}textarea{min-height:5rem;resize:vertical}.actions{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.25rem}.notice{font-size:.92rem}.success{margin:1rem 0 0;padding:.75rem;background:#e8efe5}.muted{font-weight:400}[hidden]{display:none!important}
+</style>
+<main><header>ALLYSPAN</header>
+<section class="panel" id="intake" aria-labelledby="form-title">
+<p class="edition">Beside You · New York City</p>
+<h1 id="form-title">Request help with benefits</h1>
+<p>Allyspan provides non-urgent benefits navigation. We don’t make eligibility decisions or submit applications for you.</p>
+<p class="notice" id="demo">Your answers are processed by FormSubmit and emailed to Allyspan’s intake inbox for review. FormSubmit says it keeps a copy for 30 days. Don’t enter Social Security numbers, case numbers, medical details, or documents. Allyspan uses your answers to respond to your request. For questions about your submission or to ask about deletion, contact <a href="mailto:hello@allyspan.org">hello@allyspan.org</a>. See our <a href="/privacy/">website privacy notice</a>.</p>
+<form id="form" method="post" aria-describedby="demo" autocomplete="off"><input type="hidden" name="_subject" value="Beside You: Benefits help request"><input type="hidden" name="_template" value="table"><div hidden><input type="text" name="_honey" tabindex="-1" autocomplete="off"></div>
+<label for="topic">Which benefit do you need help with?</label>
+<select id="topic" name="benefit_topic" required><option value="">Choose one</option><option>Food (SNAP or WIC)</option><option>Cash assistance</option><option>Housing or rent</option><option>Health coverage</option><option>Social Security, SSI, or SSDI</option><option>Utility assistance</option><option>Other or not sure</option></select>
+<label for="need">What kind of help do you need?</label>
+<select id="need" name="help_needed" required><option value="">Choose one</option><option>Find a program</option><option>Get started with an application</option><option>Understand a letter or next step</option><option>Follow up on an application</option><option>Other or not sure</option></select>
+<label for="reply">Email address where it’s safe to reply</label><input id="reply" name="email" type="email" required maxlength="254">
+<label for="lang">Preferred language <span class="muted">(optional)</span></label><input id="lang" name="preferred_language" maxlength="60">
+<label for="note">Anything else we should know? <span class="muted">(optional)</span></label><textarea id="note" name="short_note" maxlength="500" placeholder="Keep it brief. Don’t include sensitive details."></textarea>
+<p class="notice">Have a deadline? Contact the agency directly rather than waiting for Allyspan. For immediate danger call <a href="tel:911">911</a>; for crisis support call or text <a href="tel:988">988</a>.</p>
+<div class="actions"><button type="submit" id="try" disabled>Send request</button></div>
+</form>
+<p class="success" id="done" role="status" tabindex="-1" hidden></p>
+<noscript><p>This form needs JavaScript to send a request. The benefits guide is still available below.</p></noscript>
+<p><a href="/programs/">Back to benefits guide</a></p>
+</section></main>
+<script>
+const by=id=>document.getElementById(id);
+const form=by('form'), send=by('try'), status=by('done');
+send.disabled=false;
+let sending=false;
+form.addEventListener('submit',async e=>{
+ e.preventDefault();
+ if(sending||!form.reportValidity())return;
+ const data=new FormData(form);
+ if(data.get('_honey'))return;
+ sending=true;send.disabled=true;
+ status.hidden=false;status.textContent='Sending your request…';
+ const controller=new AbortController(), timer=setTimeout(()=>controller.abort(),20000);
+ try{
+  const response=await fetch('https://formsubmit.co/ajax/hello@allyspan.org',{method:'POST',headers:{Accept:'application/json'},body:data,credentials:'omit',redirect:'error',signal:controller.signal});
+  const result=await response.json();
+  if(!response.ok||(result.success!==true&&result.success!=='true')||/activat|confirm your email/i.test(String(result.message)))throw new Error('unconfirmed');
+  form.reset();form.hidden=true;status.textContent='Your request was sent. Allyspan will reply to the email address you gave us when someone is available.';window.location.assign('./thank-you/');
+ }catch{
+  status.textContent='We couldn’t confirm delivery. Your answers are still here. If you have a deadline, contact the agency directly.';status.focus();
+ }finally{clearTimeout(timer);sending=false;send.disabled=false;}
+});
+</script>
+</html>
