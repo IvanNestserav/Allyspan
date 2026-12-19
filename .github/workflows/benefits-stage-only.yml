@@ -31,6 +31,8 @@ jobs:
           export='export default {fetch:worker.fetch,scheduled:worker.scheduled};'
           assert mod.count(export)==1
           form=Path('form.html').read_text()
+          assert form.count("credentials:'omit'")==1
+          form=form.replace("credentials:'omit'", "credentials:'same-origin'")
           thanks=Path('thanks.html').read_text()
           assert form.count('data-sitekey="CONFIGURE_BEFORE_MERGE"')==1
           form=form.replace('data-sitekey="CONFIGURE_BEFORE_MERGE"', 'data-sitekey="0x4AAAAAAG3-Fx4zEahND-bu"')
