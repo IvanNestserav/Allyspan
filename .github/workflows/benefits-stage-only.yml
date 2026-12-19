@@ -14,8 +14,19 @@ jobs:
       - name: Download the pinned Worker wrapper
         run: |
           curl --fail --silent --show-error --max-time 20 \
-            'https://raw.githubusercontent.com/IvanNestserav/Allyspan/6f0c8eb7e1c046426ba411da160ad6b12db8e4eb/ops/benefits-intake-staging/worker.js' -o worker.js
-          test -s worker.js
+            'https://raw.githubusercontent.com/IvanNestserav/Allyspan/69cb625ed1af106b67404db4fe680f93b800105c/ops/benefits-intake-staging/worker.js' -o worker.js
+          curl --fail --silent --show-error --max-time 20 \
+            'https://raw.githubusercontent.com/IvanNestserav/Allyspan/14b4357f53defe6d5d74fd376f6bf06b1b6746cd/programs/benefits-intake/index.html' -o intake.html
+          python3 - <<'PY'
+          from pathlib import Path
+          import json
+          worker, html = Path("worker.js"), Path("intake.html").read_text()
+          assert "Request help with benefits" in html and "formsubmit.co/ajax/hello@allyspan.org" in html
+          source = worker.read_text()
+          placeholder = "'__PR51_HTML_AT_BUILD__'"
+          assert source.count(placeholder) == 1
+          worker.write_text(source.replace(placeholder, json.dumps(html)))
+          PY
       - name: Upload code to the previously protected Worker
         env:
           CF_STAGE_TOKEN: ${{ secrets.CF_STAGE_TOKEN }}
