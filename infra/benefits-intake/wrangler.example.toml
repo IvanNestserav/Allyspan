@@ -1,4 +1,5 @@
-name = "allyspan-benefits-receipts"
+# Reference only. Preserve the existing private staging frontend and Access policy.
+name = "allyspan-benefits-staging"
 main = "worker.mjs"
 compatibility_date = "2026-12-19"
 workers_dev = false
@@ -6,9 +7,9 @@ preview_urls = false
 
 [vars]
 INTAKE_ENABLED = "false"
-SITE_ORIGIN = "https://STAGING-HOST"
+SITE_ORIGIN = "https://allyspan-benefits-staging.ivannestserav-msw.workers.dev"
 MAIL_FROM = "notifications@allyspan.org"
-MAIL_TO = "REPLACE_WITH_VERIFIED_DESTINATION"
+# Set MAIL_TO and TURNSTILE_SECRET as Worker secrets.
 
 [[d1_databases]]
 binding = "INTAKE_DB"

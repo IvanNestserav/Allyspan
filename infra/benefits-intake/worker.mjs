@@ -39,7 +39,7 @@ function clean(input) {
 }
 
 export function buildWorker({verify = fetch, time = nowSecs} = {}) {
-  async function receive(req, env) {
+  async function receive(req, env, ctx) {
     const url=new URL(req.url);
     if (url.pathname!==PATH || url.origin!==env.SITE_ORIGIN) return reply(404,{code:'not_found'});
     if (req.method!=='POST') return reply(405,{code:'method'});
@@ -69,6 +69,15 @@ export function buildWorker({verify = fetch, time = nowSecs} = {}) {
       const write=await env.INTAKE_DB.prepare('INSERT INTO intake_outbox (id,payload,created,next_attempt) VALUES (?,?,?,?) ON CONFLICT(id) DO NOTHING')
         .bind(id,JSON.stringify(payload),now,now).run();
       if (write.success!==true) return reply(503,{code:'unavailable'});
+      // Never delay or revoke a committed receipt because of mail trouble.
+      // Cron also claims due rows, including interrupted background work.
+      if (ctx?.waitUntil && write.meta?.changes !== 0) {
+        try {
+          ctx.waitUntil(notifyOne(env,id).catch(()=>console.warn('benefits_background_delivery_failed')));
+        } catch {
+          console.warn('benefits_background_delivery_unavailable');
+        }
+      }
       return reply(202,{received:true,reference:id});
     } catch {
       // Do not log payloads, identifiers, mail headers, or upstream errors.
@@ -77,32 +86,35 @@ export function buildWorker({verify = fetch, time = nowSecs} = {}) {
   }
 
   async function deliver(env) {
-    if (!env.INTAKE_DB || !env.INTAKE_MAIL || !env.MAIL_FROM || !env.MAIL_TO) return;
+    if (!env.INTAKE_DB || !env.INTAKE_MAIL || !env.MAIL_FROM || !env.MAIL_TO) throw Error('benefits_mail_configuration_missing');
     const db=env.INTAKE_DB, now=time();
     // Erase old receipt IDs after the duplicate-prevention window.
     await db.prepare('DELETE FROM intake_outbox WHERE notified IS NOT NULL AND notified<?').bind(now-7*DAY).run();
     const stale=await db.prepare('SELECT COUNT(*) AS total FROM intake_outbox WHERE notified IS NULL AND created<?').bind(now-DAY).first();
     if (stale?.total) console.warn('benefits_outbox_older_than_one_day',stale.total);
     const {results}=await db.prepare('SELECT id FROM intake_outbox WHERE notified IS NULL AND next_attempt<=? AND lease_until<=? ORDER BY next_attempt,created LIMIT 20').bind(now,now).all();
-    for (const {id} of results) {
-      const row=await db.prepare('UPDATE intake_outbox SET lease_until=?, attempts=attempts+1 WHERE id=? AND notified IS NULL AND lease_until<=? RETURNING payload,attempts')
-        .bind(now+600,id,now).first();
-      if (!row) continue;
-      let sent=false;
-      try {
-        const p=JSON.parse(row.payload);
-        await env.INTAKE_MAIL.send({
-          from:env.MAIL_FROM,to:env.MAIL_TO,subject:'Beside You: Benefits help request',
-          text:['Benefits help request', 'Reference: '+id, ...Object.entries(fields).map(([key])=>key+': '+(p[key]||'—'))].join('\n')
-        });
-        sent=true;
-      } catch {
-        console.warn('benefits_mail_retry_scheduled');
-      }
-      if (sent) await db.prepare('UPDATE intake_outbox SET payload=NULL,notified=?,lease_until=0 WHERE id=?').bind(time(),id).run();
-      else await db.prepare('UPDATE intake_outbox SET next_attempt=?,lease_until=0 WHERE id=?')
-        .bind(time()+Math.min(3600,60*2**Math.min(row.attempts,6)),id).run();
+    for (const {id} of results) await notifyOne(env,id);
+  }
+
+  async function notifyOne(env,id) {
+    const db=env.INTAKE_DB, now=time();
+    const row=await db.prepare('UPDATE intake_outbox SET lease_until=?, attempts=attempts+1 WHERE id=? AND notified IS NULL AND next_attempt<=? AND lease_until<=? RETURNING payload,attempts')
+      .bind(now+600,id,now,now).first();
+    if (!row) return;
+    let sent=false;
+    try {
+      const p=JSON.parse(row.payload);
+      await env.INTAKE_MAIL.send({
+        from:env.MAIL_FROM,to:env.MAIL_TO,subject:'Beside You: Benefits help request',
+        text:['Benefits help request', 'Reference: '+id, ...Object.entries(fields).map(([key])=>key+': '+(p[key]||'—'))].join('\n')
+      });
+      sent=true;
+    } catch {
+      console.warn('benefits_mail_retry_scheduled');
     }
+    if (sent) await db.prepare('UPDATE intake_outbox SET payload=NULL,notified=?,lease_until=0 WHERE id=?').bind(time(),id).run();
+    else await db.prepare('UPDATE intake_outbox SET next_attempt=?,lease_until=0 WHERE id=?')
+      .bind(time()+Math.min(3600,60*2**Math.min(row.attempts,6)),id).run();
   }
   return {fetch:receive,scheduled(_event,env,ctx){ctx.waitUntil(deliver(env))},deliver};
 }

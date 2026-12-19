@@ -18,7 +18,7 @@ function setup() {
  }}}};
  const env={SITE_ORIGIN:origin,INTAKE_ENABLED:'true',INTAKE_DB:db,INTAKE_LIMIT:{limit:async()=>({success:true})},TURNSTILE_SECRET:'fake',INTAKE_MAIL:{send:async m=>{if(failMail)throw Error();sent.push(m)}},MAIL_FROM:'notices@example.com',MAIL_TO:'team@example.com'};
  const data={id:crypto.randomUUID(),token:'fictional-valid-token',fields:{benefit_topic:'Food (SNAP or WIC)',help_needed:'Find a program',email:'test@example.com',short_note:'Fictional only'}};
- const post=(body=data,source=origin)=>worker.fetch(new Request(origin+'/api/benefits-intake',{method:'POST',headers:{Origin:source,'Content-Type':'application/json','CF-Connecting-IP':'192.0.2.1'},body:JSON.stringify(body)}),env);
+ const post=(body=data,source=origin,ctx)=>worker.fetch(new Request(origin+'/api/benefits-intake',{method:'POST',headers:{Origin:source,'Content-Type':'application/json','CF-Connecting-IP':'192.0.2.1'},body:JSON.stringify(body)}),env,ctx);
  return {worker,env,sql,data,post,sent,get verifications(){return verifications},advance:s=>now+=s,fail:()=>failMail=true,restore:()=>failMail=false};
 }
 test('durably records one request before mail, then removes the waiting copy',async()=>{
@@ -54,4 +54,53 @@ test('does not show success when storage fails or the cutover is disabled',async
  const t=setup(); t.env.INTAKE_ENABLED='false'; assert.equal((await t.post()).status,503);
  t.env.INTAKE_ENABLED='true';t.env.INTAKE_DB={prepare:()=>({bind:()=>({first:async()=>null,run:async()=>({success:false})})})};
  assert.equal((await t.post()).status,503);
+});
+
+function background(){
+ const tasks=[];
+ return {waitUntil(p){tasks.push(p)},done:()=>Promise.all(tasks),tasks};
+}
+test('receipt returns while mail is pending and cron cannot claim the same row', {timeout:2000},async()=>{
+ const t=setup(), ctx=background(), cron=background();
+ const gate=Promise.withResolvers();
+ const send=t.env.INTAKE_MAIL.send;
+ t.env.INTAKE_MAIL.send=async msg=>{await gate.promise;await send(msg)};
+ const response=await t.post(t.data,origin,ctx);
+ assert.equal(response.status,202);
+ assert.equal(ctx.tasks.length,1);
+ assert.equal(t.sent.length,0);
+ t.worker.scheduled({},t.env,cron);
+ await cron.done();
+ gate.resolve();
+ await ctx.done();
+ assert.equal(t.sent.length,1);
+ assert.ok(t.sent[0].text.includes(t.data.id));
+ assert.equal(t.sql.prepare('SELECT payload FROM intake_outbox').get().payload,null);
+ await t.post(t.data,origin,ctx);
+ assert.equal(ctx.tasks.length,1);
+});
+test('scheduled job retries a failed immediate attempt after backoff even while intake is paused',async()=>{
+ const t=setup(),ctx=background();
+ t.fail();
+ assert.equal((await t.post(t.data,origin,ctx)).status,202);
+ await ctx.done();
+ t.restore(); t.env.INTAKE_ENABLED='false';
+ const cron=background();
+ t.worker.scheduled({},t.env,cron); await cron.done();
+ assert.equal(t.sent.length,0);
+ t.advance(121);
+ t.worker.scheduled({},t.env,cron); await cron.done();
+ assert.equal(t.sent.length,1);
+ assert.equal(t.sql.prepare('SELECT attempts FROM intake_outbox').get().attempts,2);
+});
+test('unverified requests never schedule background mail',async()=>{
+ const t=setup(),ctx=background();
+ assert.equal((await t.post({...t.data,token:'bad'},origin,ctx)).status,422);
+ assert.equal(ctx.tasks.length,0);
+});
+test('missing mail configuration makes a scheduled run visibly fail',async()=>{
+ const t=setup(),ctx=background();
+ delete t.env.MAIL_TO;
+ t.worker.scheduled({},t.env,ctx);
+ await assert.rejects(ctx.done(),/configuration_missing/);
 });

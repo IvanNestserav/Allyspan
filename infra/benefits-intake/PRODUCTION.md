@@ -1,6 +1,8 @@
 # Beside You production cutover
 
-The existing public FormSubmit form is the fallback until production resources and a fictional request are verified. Private staging passed with a single fixture; it does not share production data, keys, or bindings. Keep PR #80 in draft until the public cutover gate is satisfied.
+The existing public FormSubmit form is the fallback until production resources and a fictional request are verified. Repeat the private staging checks for this revision with separate data, keys and bindings. A previous fixture does not verify the new build. Keep PR #80 in draft until the public cutover gate is satisfied.
+
+Stop if the www Access callback returns 404 or if either private path lacks protection. Resolve authorization separately before testing. Keep the production site key placeholder out of the release.
 
 1. Provision a separate D1 outbox and apply the migration. Constrain the email binding to the owner-approved verified staff destination. Keep its exact address and the Turnstile secret in Worker bindings, not Git. Use a distinct production Turnstile widget restricted to `www.allyspan.org`; no test keys or preview credentials.
 2. Route only `www.allyspan.org/api/benefits-intake` to the receipt Worker. Disable `workers.dev` and version previews on this Worker. Set `INTAKE_ENABLED=false` until the origin, binding names, notifier and Access-protected smoke test are ready. Do not change MX or the public hello address.

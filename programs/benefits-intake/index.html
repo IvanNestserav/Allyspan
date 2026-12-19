@@ -104,6 +104,7 @@ header.querySelector('input').addEventListener('input',()=>{const q=header.query
 <p class="notice">Have a deadline? Contact the agency directly rather than waiting for Allyspan. For immediate danger call <a href="tel:911">911</a>; for crisis support call or text <a href="tel:988">988</a>.</p>
 <div id="intake-verification" class="notice" data-sitekey="CONFIGURE_BEFORE_MERGE"></div>
 <p id="intake-verification-status" class="notice" role="status">Checking the form’s security verification…</p>
+<button type="button" id="retry-verification" class="secondary" hidden>Try security check again</button>
 <div class="actions"><button type="submit" id="try" disabled>Send request</button></div>
 </form>
 <p class="success" id="done" role="status" tabindex="-1" hidden></p>
@@ -123,10 +124,23 @@ header.querySelector('input').addEventListener('input',()=>{const q=header.query
  }
  window.benefitsVerificationReady=()=>{
   const key=guard.dataset.sitekey;
-  if(key==='CONFIGURE_BEFORE_MERGE')return;
+  const again=document.getElementById('retry-verification');
   const status=document.getElementById('intake-verification-status');
   const update=text=>{if(status){status.hidden=!text;status.textContent=text}};
+  if(!key||key==='CONFIGURE_BEFORE_MERGE'){
+   update('This form is not ready to receive requests. Please contact hello@allyspan.org without including personal details.');
+   return;
+  }
+  if(again)again.addEventListener('click',()=>{
+   if(state!=='ready'||widget===undefined)return;
+   again.hidden=true;
+   send.disabled=true;
+   update('Checking the form’s security verification…');
+   window.turnstile.reset(widget);
+  });
   const blocked=(code)=>{
+   if(state!=='ready')return true;
+   if(again)again.hidden=false;
    send.disabled=true;
    const value=String(code??'');
    const reference=/^[0-9]{6}$/.test(value)?' (Cloudflare code '+value+')':'';
@@ -134,8 +148,8 @@ header.querySelector('input').addEventListener('input',()=>{const q=header.query
    return true;
   };
   widget=window.turnstile.render(guard,{sitekey:key,action:'benefits_intake',retry:'never',
-   callback:()=>{if(state==='ready')send.disabled=false;update('Security check complete.')},
-   'expired-callback':()=>{send.disabled=true;update('The security check expired. Please wait for it to refresh.')},
+   callback:()=>{if(state!=='ready')return;if(again)again.hidden=true;send.disabled=false;update('Security check complete.')},
+   'expired-callback':()=>{if(state!=='ready')return;send.disabled=true;update('The security check expired. Please wait for it to refresh.')},
    'timeout-callback':()=>blocked(),
    'unsupported-callback':()=>blocked(),
    'error-callback':blocked
@@ -149,7 +163,7 @@ header.querySelector('input').addEventListener('input',()=>{const q=header.query
   const timer=setTimeout(()=>controller.abort(),10000);
   try{
    const res=await fetch('/api/benefits-intake',{method:'POST',headers:{'Content-Type':'application/json'},
-    body:JSON.stringify(pending),signal:controller.signal,credentials:'omit',redirect:'error'});
+    body:JSON.stringify(pending),signal:controller.signal,credentials:'same-origin',redirect:'error'});
    const result=await res.json();
    if(res.ok&&result.received===true&&result.reference===pending.id){
     state='accepted'; form.hidden=true; form.reset();
