@@ -19,3 +19,12 @@
 @media(max-width:600px){.allyspan-compact-nav .acn-panel{border-radius:20px}}
 @media(max-width:355px){.allyspan-compact-nav .acn-panel{grid-template-columns:minmax(0,1fr)}.allyspan-compact-nav .acn-group:last-child .acn-links{grid-template-columns:minmax(0,1fr)}}
 @media print{.allyspan-compact-nav{display:none}}
+
+/* The compact Programs disclosure matches the full header's guide destination. */
+.allyspan-compact-nav .acn-primary{grid-template-columns:1.25fr 1fr 1fr}
+.allyspan-compact-nav .acn-programs{min-width:0}
+.allyspan-compact-nav .acn-programs>summary{justify-content:space-between;gap:4px;padding:0 6px;border:0;border-radius:9px;background:transparent;font-weight:400;overflow-wrap:anywhere}
+.allyspan-compact-nav .acn-programs>summary:hover{background:#eeeee1}
+.allyspan-compact-nav .acn-programs>summary::after{flex:none}
+.allyspan-compact-nav .acn-programs[open]>summary::after{transform:rotate(225deg);margin-bottom:0}
+.allyspan-compact-nav .acn-programs>a{margin-inline-start:4px;border-inline-start:1px solid #e7dfcb}
