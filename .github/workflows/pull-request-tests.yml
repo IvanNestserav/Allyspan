@@ -17,3 +17,14 @@ jobs:
           node-version: '22'
       - run: npm test
         working-directory: journal-worker
+  benefits-intake-tests:
+    name: Benefits intake tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node --test infra/benefits-intake/*.test.mjs
