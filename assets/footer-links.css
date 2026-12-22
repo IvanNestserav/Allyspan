@@ -121,22 +121,30 @@ body .gold-inline-link, body footer.allyspan-plain-footer .footer-links .gold-in
   color: #785816 !important;
   text-decoration: none;
 }
-@supports (background-clip: text) or (-webkit-background-clip: text) {
-  @media (hover: hover) and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
-    body .gold-inline-link:hover,
-    body footer.allyspan-plain-footer .footer-links .gold-inline-link:hover,
-    body :is(a.apa-reference-link, a.gold-button, a.studio-cta, a.qr-text-action,
-      a.publication-action, a.site-wordmark, .story-copy a.connect-email,
-      .article-back a.journal-back-link, .poll-jump a):hover {
-      background: linear-gradient(110deg, #785816 42%, #a58234 50%, #785816 58%) 100% 0 / 250% 100%;
-      background-clip: text;
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      animation: allyspan-link-shimmer 1.6s ease-out;
+@supports (background-clip:text) or (-webkit-background-clip:text) {
+  @media (hover:hover) and (prefers-reduced-motion:no-preference) and (forced-colors:none) {
+    body .gold-inline-link:not(:disabled):hover,
+    body footer.allyspan-plain-footer .footer-links a:hover,
+    body :is(a.apa-reference-link,a.gold-button,a.studio-cta,a.qr-text-action,a.publication-action,a.journal-back-link,.poll-jump a):hover,
+    body main a[href]:not(.publication-cover,.byu-link):hover,
+    body .site-header :is(nav a,nav button,.nav-panel a,.support-nav-link,.site-wordmark):hover,
+    body .byu-promo .byu-link:hover .byu-link-label,
+    body .language-dialog .language-action:not(:disabled):hover,
+    body .submission-main button:enabled:hover,
+    body .submission-main .gold-button:hover,
+    body main :is(.apa-action,.intake-submit):enabled:hover,
+    #beside a[href]:hover,
+    #beside #finder #show:enabled:hover,
+    #beside button:enabled:not([aria-pressed=true]):hover {
+      background:linear-gradient(110deg,#785816 42%,#a58234 50%,#785816 58%) 100% 0 / 250% 100%;
+      -webkit-background-clip:text;
+      background-clip:text;
+      -webkit-text-fill-color:transparent;
+      animation:allyspan-link-shimmer 1.6s ease-out;
     }
   }
 }
-@keyframes allyspan-link-shimmer { to { background-position: -100% 0; } }
+@keyframes allyspan-link-shimmer { to { background-position:-100% 0; } }
 
 .site-header .support-nav-link {
   padding: 11px 13px;
