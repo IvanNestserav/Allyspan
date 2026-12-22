@@ -53,11 +53,12 @@ summary::-webkit-details-marker{display:none}
 #finder input{min-width:0;flex:1;background:#fffefa;border:1px solid #738378;padding:12px;border-radius:8px;font:16px Arial;color:#294d43}
 #finder button{min-height:44px;color:#71551a}
 #finder button:disabled{color:#58655c;background:#eaeae3;cursor:default}
-#finder button[aria-pressed=true],#finder #show:enabled{background:#294d43;color:white;border-color:#294d43}
+#finder button[aria-pressed=true]{background:#294d43;color:white;border-color:#294d43}
 #finder fieldset{border:none;margin:10px 0;padding:0;min-width:0}
 #finder legend{font-weight:bold;margin-bottom:8px}
 #finder fieldset button{margin:0 6px 8px 0;font-size:16px}
-#finder #show{margin-bottom:20px}
+#finder #show{margin-bottom:20px;background:transparent;color:#795b19;font-weight:bold}
+#finder #show:disabled{color:#756b58}
 #finder .jump{gap:4px 20px}
 #finder summary{color:#795b19}
 #beside #result:not(:empty){margin-top:18px;padding:15px;background:#edf1e7;border-radius:8px}
@@ -75,10 +76,10 @@ summary::-webkit-details-marker{display:none}
 .site-header:has(+ main),body .site-header{position:relative}
 }
 #beside a.join,#beside button{position:relative;border:0;border-radius:0}
-#beside :is(a.join,button)::before,#beside :is(a.join,button)::after{content:"";position:absolute;width:13px;height:10px;border:solid #92772d;pointer-events:none}
-#beside :is(a.join,button)::before{inset:2px auto auto 2px;border-width:1px 0 0 1px;border-start-start-radius:8px}
-#beside :is(a.join,button)::after{inset:auto 2px 2px auto;border-width:0 1px 1px 0;border-end-end-radius:8px}
-#beside #finder button[aria-pressed=true],#beside #finder #show:enabled{background:#e2eadb;color:#294d43;font-weight:bold;border-radius:8px}
+#beside :is(a.join,button:where(#show))::before,#beside :is(a.join,button:where(#show))::after{content:"";position:absolute;width:13px;height:10px;border:solid #92772d;pointer-events:none}
+#beside :is(a.join,button:where(#show))::before{inset:2px auto auto 2px;border-width:1px 0 0 1px;border-start-start-radius:8px}
+#beside :is(a.join,button:where(#show))::after{inset:auto 2px 2px auto;border-width:0 1px 1px 0;border-end-end-radius:8px}
+#beside #finder button[aria-pressed=true]{background:#e2eadb;color:#294d43;font-weight:bold;border-radius:8px}
 #finder input{background:transparent;border:0;border-bottom:1px solid #738378;border-radius:0;padding-inline:4px}
 #beside summary::-webkit-details-marker{display:none}
 #lang{appearance:none;border:0;background:transparent;color:#795b19;font:inherit;cursor:pointer}
