@@ -20,10 +20,8 @@ html:lang(zh-Hans) p,html:lang(zh-Hans) li{line-height:1.85;word-break:normal;ov
 html:lang(zh-Hans) h1,html:lang(zh-Hans) h2,html:lang(zh-Hans) h3{font-family:Georgia,'Noto Serif SC','Songti SC','SimSun',serif;line-height:1.4}
 html:not(:lang(en)) .site-header .header-row{gap:18px}
 html:not(:lang(en)) .site-header nav{flex-wrap:wrap;column-gap:20px;row-gap:8px}
-@supports((-webkit-background-clip:text) or (background-clip:text)){
-.language-dialog .language-action:hover{background-image:linear-gradient(110deg,#856b25 0%,#856b25 42%,#b19a58 50%,#856b25 58%,#856b25 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:language-gold-shimmer 1.8s ease-in-out 1 forwards}
-}
-@keyframes language-gold-shimmer{from{background-position:100% 50%}to{background-position:-100% 50%}}
+
+
 @media(prefers-reduced-motion:reduce){.language-dialog .language-action:hover{animation:none;background:none;-webkit-text-fill-color:currentColor}}
 @media(forced-colors:active){.language-dialog .language-action:hover{animation:none;background:none;-webkit-text-fill-color:currentColor;color:LinkText!important}}
 @media(max-width:600px){.language-dialog{padding:16px 18px;border-radius:20px}}
